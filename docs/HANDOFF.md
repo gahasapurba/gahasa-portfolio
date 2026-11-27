@@ -53,8 +53,13 @@ Tidak ada backend, jadi cakupannya: header keamanan (Fase 0), akurasi seluruh kl
 - **CI** `.github/workflows/ci.yml`: lint → test → build → uji UI 4 matriks (screenshot jadi artifact 7 hari).
 - Bukti tanpa perubahan tampilan: DOM `#root` identik di 18 keadaan (`e2e/dom-snapshot.mjs`), uji UI lulus.
 
-## 4d. Fase 3 — Redesign (berikutnya)
-Usul alur seperti CNT: buat 2–3 mockup konsep (web/mobile, terang/gelap) untuk dipilih pemilik, lalu rilis per bagian (Navbar+Hero → Experience → Projects → Skills → Contact). Sekaligus: ganti ±400 inline style dengan kelas/token CSS, hover lewat CSS (bukan JS), label form `htmlFor`, tab ber-ARIA, menu ponsel tutup dengan Esc, tema ikut OS sampai dipilih, `prefers-reduced-motion` untuk confetti, perbaiki badge kategori yang terlipat, audit axe WCAG AA = 0.
+## 4d. Fase 3 — Redesign 🔄 (menunggu pilihan konsep)
+Mockup di `docs/design/fase3/` (HTML + PNG web/mobile × terang/gelap):
+- **A Minimal Typographic** — teks besar, satu aksen biru, timeline berbentuk daftar, banyak ruang kosong.
+- **B Bento Grid** — hero berupa grid kartu (profil, foto, peran, IPK, proyek unggulan, stack); aksen amber/teal.
+- **C Obsidian Refined** — identitas sekarang (gelap + emas) dirapikan: tanpa grid & glow berlebih, timeline bergaris, kartu proyek seragam.
+
+Setelah dipilih: rilis per bagian (Navbar+Hero → Experience → Projects → Skills → Contact). Sekaligus: ganti inline style dengan kelas/token CSS, hover lewat CSS, label form `htmlFor`, tab ber-ARIA, menu ponsel tutup dengan Esc, tema ikut OS sampai dipilih, `prefers-reduced-motion` untuk confetti, badge kategori tidak terlipat, audit axe WCAG AA = 0.
 
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).

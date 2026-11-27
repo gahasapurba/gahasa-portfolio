@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konsep A — Minimal Typographic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf9;--ink:#111113;--muted:#5b5b66;--faint:#8a8a94;--line:#e7e5e4;--card:#ffffff;--accent:#2f54eb;--accent-soft:#eef2ff}
+[data-theme=dark]{--bg:#0c0c0e;--ink:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;--line:#232327;--card:#131316;--accent:#7c9cff;--accent-soft:#161c33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;letter-spacing:-.01em}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:96px 0 64px}
+.hero img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:28px}
+.eyebrow{font:500 13px/1 'JetBrains Mono',monospace;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.035em;font-weight:800;max-width:720px}
+h1 span{color:var(--faint)}
+.lead{font-size:18px;color:var(--muted);max-width:620px;margin:24px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px}
+.facts div{padding:18px 0}
+.facts b{display:block;font-size:20px;letter-spacing:-.02em}
+.facts small{color:var(--faint);font-size:13px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;font:500 13px 'JetBrains Mono',monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:28px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.when{font:13px 'JetBrains Mono',monospace;color:var(--faint);padding-top:3px}
+.row h3{font-size:17px;letter-spacing:-.01em}
+.row .org{color:var(--muted);font-size:15px}
+.row p{color:var(--muted);font-size:15px;margin-top:8px}
+.tag{display:inline-block;font:12px 'JetBrains Mono',monospace;color:var(--muted);margin:10px 10px 0 0}
+.now{display:inline-block;font:500 11px 'JetBrains Mono',monospace;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.projects{display:grid;gap:14px}
+.proj{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.proj img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.proj .ph{aspect-ratio:16/10;border-radius:8px;background:var(--accent-soft);display:grid;place-items:center;font:12px 'JetBrains Mono',monospace;color:var(--accent)}
+.proj h3{font-size:18px;letter-spacing:-.01em}
+.proj p{color:var(--muted);font-size:15px;margin:6px 0 10px}
+.proj a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h3{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em}
+footer{padding:28px 0 48px;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:640px){.links{display:none}.facts{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:6px}.proj{grid-template-columns:1fr}.hero{padding:56px 0 40px}}
+</style></head>
+<body>
+<nav><div class="wrap"><div class="brand">Gahasa Purba</div><div class="links"><a href="#">Experience</a><a href="#">Projects</a><a href="#">Skills</a><a href="#">Contact</a></div><a class="btn" href="#">Resume</a></div></nav>
+<div class="wrap">
+<header class="hero">
+<img src="../../../public/images/gahasa-avatar.png" alt="">
+<div class="eyebrow">Software Engineer · Bank Mandiri</div>
+<h1>Building reliable banking systems <span>and the web tools teams actually use.</span></h1>
+<p class="lead">Assistant Manager in IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk. Cum Laude Software Engineering graduate, Institut Teknologi Del.</p>
+<div class="actions"><a class="btn primary" href="#">View projects →</a><a class="btn" href="#">Download resume</a><a class="btn" href="#">WhatsApp</a></div>
+<div class="facts"><div><b>Asst. Manager</b><small>IT Wholesale Banking</small></div><div><b>3.57 / 4.00</b><small>Cum Laude, IT Del</small></div><div><b>Most Outstanding</b><small>IT Del Batch 2021</small></div><div><b>Full lifecycle</b><small>Spring Boot · Laravel · React</small></div></div>
+</header>
+<section><h2>Experience</h2>
+<div class="row"><div class="when">2024 — Now</div><div><h3>Software Engineer Assistant Manager <span class="now">Current</span></h3><div class="org">PT Bank Mandiri (Persero) Tbk · IT Wholesale Banking Development</div><p>Designing and delivering backend APIs for wholesale banking ecosystem analytics used by relationship managers.</p><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST API</span></div></div>
+<div class="row"><div class="when">2023 — 2024</div><div><h3>Back End Developer</h3><div class="org">PT Infosys Solusi Terpadu · Financial Services</div><p>Built backend microservices for the BSI Mobile Banking app in an agile team.</p><span class="tag">Java</span><span class="tag">Microservices</span></div></div>
+</section>
+<section><h2>Selected projects</h2><div class="projects">
+<div class="proj"><img src="../../../public/images/projects/cntitapd.png" alt=""><div><h3>CNT IT APD Official Web Portal</h3><p>Culture Network Team hub: multi-period organization, events and registrations, AKHLAK kudos, role-based admin on Supabase Auth + RLS.</p><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><br><a href="#">Live demo →</a></div></div>
+<div class="proj"><img src="../../../public/images/projects/bapekkris.jpg" alt=""><div><h3>Bapekkris Mandiri Official Web Portal</h3><p>Christian fellowship portal: services, registrations with atomic quota checks, Bible reader, live worship-projection console.</p><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><br><a href="#">Live demo →</a></div></div>
+<div class="proj"><div class="ph">Internal system</div><div><h3>Wholesale Banking Ecosystem Analytics API</h3><p>Consolidated view of corporate customer performance for relationship managers.</p><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL</span></div></div>
+</div></section>
+<section class="contact"><h3>Let's build something reliable.</h3><div class="actions"><a class="btn primary" href="#">WhatsApp</a><a class="btn" href="#">Email</a><a class="btn" href="#">LinkedIn</a></div></section>
+</div>
+<footer><div class="wrap">© 2026 Gahasa Timothius B.P. Purba</div></footer>
+</body></html>

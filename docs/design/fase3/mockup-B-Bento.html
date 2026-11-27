@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konsep B — Bento Grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--card:#ffffff;--ink:#0f172a;--muted:#55607a;--faint:#8792a8;--line:#e2e6ee;--amber:#d97706;--amber-soft:#fff4dc;--teal:#0f766e;--teal-soft:#dcf5f1;--violet:#6d28d9;--violet-soft:#efe7ff;--hero:#0f172a;--hero-ink:#f8fafc}
+[data-theme=dark]{--bg:#0a0d14;--card:#121826;--ink:#eef2f8;--muted:#9aa6bd;--faint:#6b7790;--line:#1f2738;--amber:#fbbf24;--amber-soft:#2a2210;--teal:#2dd4bf;--teal-soft:#0f2a28;--violet:#a78bfa;--violet-soft:#211a38;--hero:#1a2236;--hero-ink:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand img{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.pills{display:flex;gap:4px;background:var(--card);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.pills a{padding:7px 14px;border-radius:8px;font-size:14px;color:var(--muted);text-decoration:none;font-weight:600}
+.pills a.on{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.amber{background:var(--amber);color:#111;border-color:transparent}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;padding:12px 0 40px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.hero{grid-column:span 2;grid-row:span 2;background:var(--hero);color:var(--hero-ink);border:0;display:flex;flex-direction:column;justify-content:space-between}
+.hero .k{font:500 12px 'JetBrains Mono',monospace;color:#fbbf24;letter-spacing:.08em}
+.hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:14px 0}
+.hero p{color:#b6c0d4;max-width:460px}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .btn{background:#ffffff14;color:#fff;border-color:#ffffff22}
+.hero .btn.amber{background:#fbbf24;color:#111}
+.photo{grid-row:span 2;padding:0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px}
+.photo .badge{position:absolute;left:14px;bottom:14px;background:#0f172acc;color:#fff;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.label{font-size:12px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.big{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.sub{color:var(--muted);font-size:13px}
+.amberc{background:var(--amber-soft);border-color:transparent}.amberc .big{color:var(--amber)}
+.tealc{background:var(--teal-soft);border-color:transparent}.tealc .big{color:var(--teal)}
+.stack{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:5px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.feat{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.feat img{width:100%;border-radius:12px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover}
+.feat h3,.pc h3{font-size:18px;letter-spacing:-.01em;margin:6px 0}
+.feat p,.pc p{color:var(--muted);font-size:14px}
+.link{color:var(--amber);font-weight:700;font-size:14px;text-decoration:none;display:inline-block;margin-top:10px}
+h2{font-size:30px;letter-spacing:-.03em;margin:28px 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc img,.pc .ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px;border:1px solid var(--line)}
+.pc .ph{background:var(--violet-soft);display:grid;place-items:center;color:var(--violet);font-weight:700;font-size:13px;border:0}
+.cat{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--amber-soft);color:var(--amber)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tl .c h3{font-size:16px;margin:8px 0 2px}.tl .when{font:500 12px 'JetBrains Mono',monospace;color:var(--faint)}
+.cta{margin:40px 0;background:var(--hero);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:32px}
+.cta h3{font-size:28px;letter-spacing:-.03em}
+footer{padding:0 0 40px;color:var(--faint);font-size:13px}
+@media(max-width:900px){.pills{display:none}.bento{grid-template-columns:1fr 1fr}.hero,.stack,.feat{grid-column:span 2}.photo{grid-row:span 1}.grid3,.tl{grid-template-columns:1fr}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.photo img{min-height:220px}}
+</style></head>
+<body>
+<nav><div class="wrap"><div class="brand"><img src="../../../public/images/gahasa-avatar.png" alt="">Gahasa Purba</div><div class="pills"><a class="on" href="#">Home</a><a href="#">Experience</a><a href="#">Projects</a><a href="#">Contact</a></div><a class="btn" href="#">Resume</a></div></nav>
+<div class="wrap">
+<div class="bento">
+<div class="c hero"><div><div class="k">SOFTWARE ENGINEER · BANK MANDIRI</div><h1>Reliable banking systems & web tools people use.</h1><p>Assistant Manager, IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk. Cum Laude graduate of Institut Teknologi Del.</p></div><div class="actions"><a class="btn amber" href="#">View projects →</a><a class="btn" href="#">WhatsApp</a></div></div>
+<div class="c photo"><img src="../../../public/images/gahasa-avatar.png" alt=""><span class="badge"><span class="dot"></span>Jakarta, Indonesia</span></div>
+<div class="c amberc"><div class="label">Role</div><div class="big">Asst. Manager</div><div class="sub">IT Wholesale Banking</div></div>
+<div class="c tealc"><div class="label">GPA</div><div class="big">3.57</div><div class="sub">Cum Laude, IT Del</div></div>
+<div class="c feat"><img src="../../../public/images/projects/cntitapd.png" alt=""><div><span class="cat">Featured</span><h3>CNT IT APD Portal</h3><p>Culture Network Team hub with role-based admin on Supabase Auth + RLS.</p><a class="link" href="#">Live demo →</a></div></div>
+<div class="c stack"><div class="label">Stack</div><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">REST API</span><span class="chip">SQL</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Laravel</span><span class="chip">Supabase</span></div></div>
+</div>
+<h2>Experience</h2>
+<div class="tl"><div class="c"><div class="when">2024 — NOW</div><h3>Software Engineer Asst. Manager</h3><div class="sub">Bank Mandiri · Wholesale Banking</div></div><div class="c"><div class="when">2023 — 2024</div><h3>Back End Developer</h3><div class="sub">Infosys Solusi Terpadu · BSI Mobile</div></div><div class="c"><div class="when">2022</div><h3>Full Stack Engineer Intern</h3><div class="sub">Investree · Top 3 Apprentice</div></div></div>
+<h2>Projects</h2>
+<div class="grid3">
+<div class="c pc"><img src="../../../public/images/projects/bapekkris.jpg" alt=""><span class="cat">Enterprise System</span><h3>Bapekkris Mandiri Portal</h3><p>Registrations with atomic quota checks, Bible reader, worship-projection console.</p><a class="link" href="#">Live demo →</a></div>
+<div class="c pc"><div class="ph">Internal system</div><span class="cat">Fintech & Enterprise</span><h3>Wholesale Banking Analytics API</h3><p>Consolidated corporate performance view for relationship managers.</p></div>
+<div class="c pc"><img src="../../../public/images/projects/meatnauli.png" alt=""><span class="cat">Fullstack Web</span><h3>MeatNauli Tourism</h3><p>Village tourism site with marketplace and RajaOngkir shipping.</p><a class="link" href="#">Repository →</a></div>
+</div>
+<div class="c cta"><h3>Let's build something reliable.</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn amber" href="#">WhatsApp</a><a class="btn" href="#">Email</a></div></div>
+<footer>© 2026 Gahasa Timothius B.P. Purba</footer>
+</div>
+</body></html>
