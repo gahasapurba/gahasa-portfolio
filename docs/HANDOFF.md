@@ -58,6 +58,7 @@ Mockup di `docs/design/fase3/` (HTML + PNG web/mobile × terang/gelap):
 - **A Minimal Typographic** — teks besar, satu aksen biru, timeline berbentuk daftar, banyak ruang kosong.
 - **B Bento Grid** — hero berupa grid kartu (profil, foto, peran, IPK, proyek unggulan, stack); aksen amber/teal.
 - **C Obsidian Refined** — identitas sekarang (gelap + emas) dirapikan: tanpa grid & glow berlebih, timeline bergaris, kartu proyek seragam.
+- **D Gabungan (A + C)** — tata letak A (kolom 900 px, judul besar, pengalaman sebagai daftar bertanggal, proyek per baris) dengan identitas C (obsidian/krem, aksen emas, titik emas untuk posisi saat ini, avatar bercincin emas).
 
 Setelah dipilih: rilis per bagian (Navbar+Hero → Experience → Projects → Skills → Contact). Sekaligus: ganti inline style dengan kelas/token CSS, hover lewat CSS, label form `htmlFor`, tab ber-ARIA, menu ponsel tutup dengan Esc, tema ikut OS sampai dipilih, `prefers-reduced-motion` untuk confetti, badge kategori tidak terlipat, audit axe WCAG AA = 0.
 
