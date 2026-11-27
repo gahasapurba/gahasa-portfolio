@@ -3,16 +3,19 @@ import { PERSONAL_DATA } from '../data/personalData';
 import { Mail, Send, Sparkles, CheckCircle2, MessageSquare, ExternalLink, FileText } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
+function buildWhatsAppUrl({ name, email, message }) {
+  const text = `Halo Gahasa,\n\nSaya ${name} (${email}).\n\n${message}\n\n(Dikirim dari gahasapurba.com)`;
+  return `https://api.whatsapp.com/send?phone=${PERSONAL_DATA.whatsappNumber}&text=${encodeURIComponent(text)}`;
+}
+
 export default function ContactFooter() {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Format friendly WhatsApp message
-    const waText = `Halo Gahasa,\n\nSaya ${formData.name} (${formData.email}).\n\n${formData.message}\n\n(Dikirim dari gahasapurba.com)`;
-    const waUrl = `https://api.whatsapp.com/send?phone=628116120030&text=${encodeURIComponent(waText)}`;
+
+    const waUrl = buildWhatsAppUrl(formData);
 
     // Trigger UI success & open WhatsApp directly
     setSubmitted(true);
@@ -23,7 +26,7 @@ export default function ContactFooter() {
       colors: ['#22c55e', '#38bdf8', '#f59e0b']
     });
 
-    window.open(waUrl, '_blank');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -123,7 +126,7 @@ export default function ContactFooter() {
                 </p>
                 <div style={{ marginTop: '1rem' }}>
                   <a
-                    href={`https://api.whatsapp.com/send?phone=628116120030&text=${encodeURIComponent(`Halo Gahasa, saya ${formData.name} (${formData.email}): ${formData.message}`)}`}
+                    href={buildWhatsAppUrl(formData)}
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-primary"

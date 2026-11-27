@@ -4,10 +4,9 @@ export const PERSONAL_DATA = {
   headline: "Software Engineer Assistant Manager of IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk",
   location: "Jakarta, Indonesia",
   subLocation: "Lebak, Banten & Jakarta Metropolitan",
-  originAddress: "[removed]",
   email: "gahasapurba@gahasapurba.com",
-  backupEmail: "[removed]",
   whatsapp: "+628116120030",
+  whatsappNumber: "628116120030",
   whatsappLink: "https://api.whatsapp.com/send?phone=628116120030",
   linktree: "https://linktr.ee/gahasapurba",
   resumeUrl: "/resume.pdf",
@@ -147,19 +146,19 @@ export const PERSONAL_DATA = {
       subtitle: "Official Culture, Community & Organizational Hub — Group IT APD Bank Mandiri",
       category: "Enterprise System",
       featured: true,
-      metrics: "Live Production • Multi-Tenure BPH",
+      metrics: "Live Production • Multi-Tenure Organization",
       image: "/images/projects/cntitapd.png",
-      description: "Official web hub for Culture & Change Agent Network IT Application Delivery (APD) PT Bank Mandiri (Persero) Tbk. Built to institutionalize AKHLAK culture, manage multi-period organizational leadership, dynamic work programs, official branding asset kit, and employee kudos recognition.",
+      description: "Official web hub for the Culture Network Team (CNT) of Group IT Application Delivery (APD), PT Bank Mandiri (Persero) Tbk. Built to institutionalize the AKHLAK culture values, manage multi-period organizational leadership, events and registrations, an official brand asset kit, and employee kudos recognition.",
       highlights: [
-        "Multi-Tenure Organization Engine: supports dynamic leadership transitions, vision/mission, and comprehensive member profiles.",
-        "AKHLAK Kudos Wall & Open Recruitment: interactive employee recognition system and candidate registration with PDF report export.",
-        "Zero-Plaintext Security: admin portal protected via SHA-256 Web Crypto API client-side verification.",
+        "Multi-Tenure Organization Engine: dynamic leadership transitions, vision/mission, and member profiles across periods.",
+        "AKHLAK Kudos Wall, Aspirations & Open Recruitment: recognition based on the six AKHLAK values and registration forms with quota and deadline checks.",
+        "Role-based admin access with Supabase Auth and Row Level Security, so registrant personal data is readable only by authorized admins.",
         "Official Brand Kit: built-in asset distribution hub delivering standard APD, Mandiri & Danantara Indonesia vectors."
       ],
-      tech: ["React 19", "Vite", "Web Crypto API (SHA-256)", "Supabase", "jsPDF", "Design Tokens"],
+      tech: ["React 19", "TypeScript", "Supabase (Auth, RLS, Storage)", "TanStack Query", "Tailwind CSS", "Netlify"],
       links: {
         demo: "https://cntitapd.netlify.app",
-        github: "https://cntitapd.netlify.app",
+        github: "https://github.com/gahasapurba/cntitapd-web",
         internal: false,
         badge: "Bank Mandiri Live Hub"
       }
@@ -224,7 +223,7 @@ export const PERSONAL_DATA = {
       ],
       tech: ["Next.js", "React 19", "Web Audio API", "Geolocation", "Canvas Confetti", "TailwindCSS"],
       links: {
-        demo: "http://localhost:3005",
+        demo: null,
         github: "https://github.com/gahasapurba",
         internal: false,
         badge: "Mandiri Digital Tower Event"
@@ -233,18 +232,18 @@ export const PERSONAL_DATA = {
     {
       id: "gahasa-finance",
       title: "Gahasa Personal Wealth & Financial OS",
-      subtitle: "Multi-Wallet Asset Ledger with Client-Side Encryption",
+      subtitle: "Personal Budgeting, Spending & Asset Dashboard",
       category: "Personal Software",
       featured: true,
-      metrics: "Zero-Knowledge Security • Multi-Currency",
+      metrics: "Cloud Sync • Privacy PIN",
       image: null,
-      description: "High-privacy personal finance tracking platform featuring AES client-side encryption, biometric PIN lock, multi-asset allocation (BCA, Mandiri, Saham, Crypto), and automated budget thresholds.",
+      description: "Personal financial management dashboard with rule-based budget allocation, a daily spending tracker, and a liquid and non-liquid asset portfolio, synced to a Supabase cloud database.",
       highlights: [
-        "Zero-cloud leakage: data secured via salted hashing & PIN vault.",
-        "Cashflow breakdown, interactive burn-rate analytics, and category budgets.",
-        "Instant backup & import functionality with real-time currency formatting (IDR)."
+        "Automatic savings and spending allocation by budget rules, with net-worth target tracking.",
+        "Spending tracker with multi-filter search, multi-column sorting, and batch import from chat summaries.",
+        "Two security layers: a session password lock and a privacy PIN for sensitive actions, with email OTP reset."
       ],
-      tech: ["React", "Vite", "Web Crypto API", "LocalStorage / Supabase Sync", "Oxlint"],
+      tech: ["React", "Vite", "Supabase", "Oxlint"],
       links: {
         demo: null,
         github: "https://github.com/gahasapurba",
@@ -409,21 +408,21 @@ export const PERSONAL_DATA = {
     {
       id: "quick-drop",
       title: "QuickDrop — Cross-Device Cloud Clipboard",
-      subtitle: "Instant P2P Clipboard & File Sync Across Networks",
+      subtitle: "Realtime Clipboard & File Sync Across Networks",
       category: "Tool & Utility",
       featured: false,
-      metrics: "Sub-50ms Latency • Cross-Network",
+      metrics: "Realtime Sync • Cross-Network",
       image: null,
-      description: "Lightweight cross-device utility enabling seamless text, screenshot, and file sharing between mobile and workstation across disparate Wi-Fi networks.",
+      description: "Lightweight cross-device utility for sharing text, images, and files between phone and laptop, even when they are on different networks.",
       highlights: [
-        "Direct image paste from clipboard with instant download buttons.",
-        "Peer-to-peer fast syncing with zero cloud retention.",
-        "Ultra-responsive minimalist interface tailored for power users."
+        "Realtime delivery through Supabase Realtime: items appear on the other device without a refresh.",
+        "One-click copy for text and copy-image-to-clipboard, plus multi-file upload with progress and thumbnails.",
+        "Storage usage meter with warnings, and a 5-second undo on delete."
       ],
-      tech: ["Node.js", "WebSockets", "Vanilla JS", "TailwindCSS"],
+      tech: ["Vanilla JS", "Supabase Realtime", "Supabase Storage", "Netlify"],
       links: {
         demo: null,
-        github: "https://github.com/gahasapurba",
+        github: "https://github.com/gahasapurba/quick-drop-tools",
         internal: false,
         badge: "Productivity Utility"
       }
