@@ -17,7 +17,7 @@ export const PERSONAL_DATA = {
   twitter: "@gahasa_purba",
   status: "Available for High-Impact Enterprise Projects & Tech Collaborations",
   avatar: "/images/gahasa-avatar.png",
-  about: "Software Engineer with deep expertise in enterprise wholesale banking architectures, mission-critical financial systems, and modern fullstack applications. Graduated Cum Laude in Software Engineering Technology from Institut Teknologi Del. Currently driving core digital solutions at PT Bank Mandiri (Persero) Tbk across IT Wholesale Banking Development, enterprise integrations (CES Ekosistem v2), and high-visibility corporate digital initiatives.",
+  about: "Software Engineer with deep expertise in enterprise wholesale banking architectures, mission-critical financial systems, and modern fullstack applications. Graduated Cum Laude in Software Engineering Technology from Institut Teknologi Del. Currently driving core digital solutions at PT Bank Mandiri (Persero) Tbk across IT Wholesale Banking Development, enterprise integrations, and corporate digital initiatives.",
   summaryNote: "Specialized in translating mission-critical banking business logic into high-performance, resilient, and elegant digital products.",
   
   stats: [
@@ -39,11 +39,11 @@ export const PERSONAL_DATA = {
       isCurrent: true,
       description: "Spearheading backend and fullstack software development for Bank Mandiri's Wholesale Banking division. Designing resilient APIs, financial ecosystem modules, and mission-critical corporate tools.",
       bullets: [
-        "Architecting and delivering CES Wholesale Ekosistem v2 API contracts for corporate value-chain and multi-segment portfolio analytics.",
-        "Engineering high-throughput data processing endpoints handling ENDBAL, CIF tracking, and multi-period financial reconciliation (MTD, MOM, YTD, YOY).",
+        "Designing and delivering backend APIs for wholesale banking ecosystem analytics used by relationship managers.",
+        "Building data services for multi-period corporate portfolio performance reporting.",
         "Played a key role in designing, developing, and optimizing digital onboarding and service solutions to enhance customer experience across cross-functional teams."
       ],
-      tags: ["Java", "Spring Boot", "Enterprise Microservices", "REST API", "SQL", "CES Wholesale", "Banking Architecture"]
+      tags: ["Java", "Spring Boot", "Enterprise Microservices", "REST API", "SQL", "Wholesale Banking"]
     },
     {
       period: "Jun 2023 – Jun 2024",
@@ -87,10 +87,11 @@ export const PERSONAL_DATA = {
       institution: "PT Bank Mandiri (Persero) Tbk",
       location: "Jakarta, Indonesia",
       badge: "Corporate Leadership Lead",
-      description: "Leading creative technology, digital event architecture, and corporate branding kit for Group IT Application Development & Delivery (IT APD).",
+      description: "Leading creative technology, digital event architecture, and corporate branding kit for Group IT Application Delivery (IT APD).",
       bullets: [
-        "Engineered the Livin' Food & Bullion Project Appreciation Dinner Web Platform with anti-titip device-locking, 500m geofencing, and real-time interactive lucky draw.",
-        "Built the CNT IT APD Interactive Presentation Deck & Cloud Sync portal serving leadership executive advisory.",
+        "Built the CNT IT APD official web portal: organization profiles, events and registrations, AKHLAK kudos, and a brand asset kit.",
+        "Built an event attendance and lucky-draw web platform for an internal appreciation dinner, with one-registration-per-device and on-site location checks.",
+        "Built an interactive presentation deck and organization portal for the team's leadership.",
         "Spearheaded multimedia workflows and digital communications across internal group officers."
       ],
       tags: ["React", "Next.js", "Geofencing", "Web Audio API", "Corporate Branding"]
@@ -164,20 +165,43 @@ export const PERSONAL_DATA = {
       }
     },
     {
+      id: "bapekkris-web",
+      title: "Bapekkris Mandiri Official Web Portal",
+      subtitle: "Christian Fellowship Portal for Bank Mandiri Employees",
+      category: "Enterprise System",
+      featured: true,
+      metrics: "Live Production • Role-Based Admin",
+      image: "/images/projects/bapekkris.jpg",
+      description: "Official website of Bapekkris (Badan Pembinaan Kerohanian Kristen) Bank Mandiri: services and events, registration forms, daily devotionals, a Bible reader, a hymn catalogue, prayer requests, a gallery, and a live worship-projection console.",
+      highlights: [
+        "Registration forms with quota, unique-field, and WIB deadline checks enforced atomically in the database, plus status tracking for applicants.",
+        "Role-based admin portal (super admin and division admin) on Supabase Auth with Row Level Security; registrant data is visible only to authorized admins.",
+        "Multimedia Live console that drives the projector screen with songs and Bible verses during services.",
+        "Encrypted daily database and storage backups through GitHub Actions."
+      ],
+      tech: ["React 19", "TypeScript", "Supabase (Auth, RLS, Storage)", "TanStack Query", "Tailwind CSS", "Netlify"],
+      links: {
+        demo: "https://bapekkris-mandiri.netlify.app",
+        github: "https://github.com/gahasapurba/bapekkris-web",
+        internal: false,
+        badge: "Bank Mandiri Live Hub"
+      }
+    },
+    {
       id: "ces-wholesale",
-      title: "CES Wholesale Ekosistem v2 Engine",
-      subtitle: "Enterprise Wholesale Banking API Gateway & Analytics",
+      title: "Wholesale Banking Ecosystem Analytics API",
+      subtitle: "Corporate Portfolio Analytics for Relationship Managers",
       category: "Fintech & Enterprise",
       featured: true,
-      metrics: "Multi-Segment Corporate Portfolio",
+      metrics: "Bank Mandiri • Internal System",
       image: null,
-      description: "Next-generation corporate ecosystem microservices connecting Relationship Managers with comprehensive performance indicators across Payroll, Value Chain, Endbal, and CIF metrics.",
+      description: "Backend services at Bank Mandiri that give relationship managers a consolidated view of corporate customer performance across banking products.",
       highlights: [
-        "Standardized multi-currency English JSON contract schema across microservices.",
-        "Multi-timeframe period comparisons: MTD, MOM, YTD, and YOY analytics.",
-        "Zero-downtime wire deserialization ensuring backwards compatibility with existing legacy dashboards."
+        "Consistent API contracts shared across services and consuming dashboards.",
+        "Period-over-period performance comparisons for portfolio monitoring.",
+        "Backward-compatible changes so existing dashboards keep working during rollout."
       ],
-      tech: ["Spring Boot", "Java 17", "Enterprise SQL", "REST Gateway", "Wholesale Banking"],
+      tech: ["Java", "Spring Boot", "SQL", "REST API"],
       links: {
         demo: null,
         github: null,
@@ -202,7 +226,7 @@ export const PERSONAL_DATA = {
       tech: ["Digital Banking", "Java", "Spring Boot", "Fintech UX", "My Digital Academy"],
       links: {
         demo: null,
-        github: "https://github.com/gahasapurba",
+        github: null,
         internal: false,
         badge: "Bank Mandiri Academy"
       }
@@ -213,20 +237,20 @@ export const PERSONAL_DATA = {
       subtitle: "Realtime Geofenced Attendance & Grand Prize Lucky Draw",
       category: "Fintech & Enterprise",
       featured: true,
-      metrics: "325+ Live Attendees • Zero Spoofing",
+      metrics: "325+ Attendees • Live Event",
       image: null,
-      description: "High-stakes event management platform deployed at Mandiri Digital Tower Jakarta. Features dual-level security to prevent proxy attendance and high-speed randomizer animations for prizes.",
+      description: "Event attendance and lucky-draw platform for an internal Bank Mandiri appreciation dinner, designed to keep check-in fair and the prize draw engaging.",
       highlights: [
-        "Hardware-level Device Lock & Fingerprinting: strictly 1 device = 1 employee NIP.",
-        "GPS Geofencing radius (500m strict boundary around MDT Jakarta).",
-        "Secret admin portal with 10s suspense soundscapes built directly via browser Web Audio API (zero audio lag)."
+        "One registration per device to discourage proxy attendance.",
+        "Location check so only guests at the venue can check in.",
+        "Admin lucky-draw console with suspense sound effects built on the Web Audio API."
       ],
       tech: ["Next.js", "React 19", "Web Audio API", "Geolocation", "Canvas Confetti", "TailwindCSS"],
       links: {
         demo: null,
-        github: "https://github.com/gahasapurba",
+        github: null,
         internal: false,
-        badge: "Mandiri Digital Tower Event"
+        badge: "Internal Event Platform"
       }
     },
     {
@@ -246,7 +270,7 @@ export const PERSONAL_DATA = {
       tech: ["React", "Vite", "Supabase", "Oxlint"],
       links: {
         demo: null,
-        github: "https://github.com/gahasapurba",
+        github: "https://github.com/gahasapurba/gahasa-financial-dashboard",
         internal: false,
         badge: "Active Financial Engine"
       }
@@ -400,7 +424,7 @@ export const PERSONAL_DATA = {
       tech: ["Vite", "React", "Netlify Blobs", "CSS Glassmorphism"],
       links: {
         demo: null,
-        github: "https://github.com/gahasapurba",
+        github: null,
         internal: false,
         badge: "Internal Executive Tool"
       }
@@ -431,25 +455,25 @@ export const PERSONAL_DATA = {
 
   skills: {
     backend: [
-      { name: "Java (Spring Boot)", level: "Enterprise Specialist", proficiency: 95 },
-      { name: "PHP (Laravel)", level: "Production Expert", proficiency: 92 },
-      { name: "Node.js / Express", level: "Advanced", proficiency: 88 },
-      { name: "Microservices Architecture", level: "Enterprise Specialist", proficiency: 92 },
-      { name: "RESTful API Contract Design", level: "Expert", proficiency: 96 },
-      { name: "SQL & Relational DBs (PostgreSQL, MySQL, Oracle)", level: "Advanced", proficiency: 90 }
+      "Java (Spring Boot)",
+      "PHP (Laravel)",
+      "Node.js / Express",
+      "Microservices Architecture",
+      "RESTful API Contract Design",
+      "SQL & Relational DBs (PostgreSQL, MySQL, Oracle)"
     ],
     frontend: [
-      { name: "React / Next.js", level: "Advanced Expert", proficiency: 94 },
-      { name: "Vue.js", level: "Proficient", proficiency: 86 },
-      { name: "Modern CSS / Glassmorphism / UI Aesthetics", level: "Craftsman", proficiency: 95 },
-      { name: "TailwindCSS & Design Tokens", level: "Advanced", proficiency: 92 },
-      { name: "Web Audio API & Canvas Graphics", level: "Specialist", proficiency: 88 }
+      "React / Next.js",
+      "Vue.js",
+      "Modern CSS & Responsive UI",
+      "TailwindCSS & Design Tokens",
+      "Web Audio API & Canvas Graphics"
     ],
     architecture: [
-      { name: "Wholesale Banking & Financial Tech", level: "Domain Expert", proficiency: 94 },
-      { name: "System Security & Device Fingerprinting", level: "Production Proven", proficiency: 90 },
-      { name: "Geofencing & Location Verification", level: "Advanced", proficiency: 92 },
-      { name: "CI/CD & Cloud Deployments (Netlify, Docker, Git)", level: "Advanced", proficiency: 89 }
+      "Wholesale Banking & Financial Tech",
+      "System Security & Device Fingerprinting",
+      "Geofencing & Location Verification",
+      "CI/CD & Cloud Deployments (Netlify, Docker, Git)"
     ]
   },
 

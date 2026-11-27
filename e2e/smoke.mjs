@@ -63,6 +63,12 @@ for (const m of matrices) {
   await page.getByRole('button', { name: /Organizational/ }).click();
   check(await page.getByText('Chairman (Ketua Umum)').isVisible(), `${p} tab Organisasi menampilkan data`);
 
+  // Isi: Bapekkris tampil, tanpa klaim 'Verified', tanpa link proyek palsu ke profil GitHub
+  check(await page.getByText('Bapekkris Mandiri Official Web Portal').isVisible(), `${p} kartu Bapekkris tampil`);
+  check((await page.getByText(/Verified/).count()) === 0, `${p} tidak ada klaim 'Verified'`);
+  const profileOnly = await page.evaluate(() => [...document.querySelectorAll('#projects a[href]')].filter((a) => a.getAttribute('href') === 'https://github.com/gahasapurba').length);
+  check(profileOnly === 0, `${p} kartu proyek tidak menautkan profil GitHub sebagai repo`);
+
   // Filter proyek
   await page.getByRole('button', { name: 'Tool & Utility', exact: true }).click();
   check(await page.getByText(/QuickDrop/).first().isVisible(), `${p} filter proyek berfungsi`);

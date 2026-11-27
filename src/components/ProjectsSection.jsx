@@ -144,14 +144,14 @@ export default function ProjectsSection() {
                     {p.links.badge}
                   </span>
 
-                  {p.links.internal ? (
+                  {p.links.internal || (!p.links.demo && !p.links.github) ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-faint)', fontSize: '0.8rem' }}>
                       <Lock size={12} />
-                      <span>Enterprise Internal</span>
+                      <span>{p.links.internal ? 'Enterprise Internal' : 'Private Repository'}</span>
                     </div>
                   ) : (
                     <a
-                      href={p.links.demo || p.links.github || PERSONAL_DATA.github}
+                      href={p.links.demo || p.links.github}
                       target="_blank"
                       rel="noreferrer"
                       onClick={handleCardClick}
@@ -165,7 +165,7 @@ export default function ProjectsSection() {
                         fontWeight: 600
                       }}
                     >
-                      <span>{p.links.demo ? 'Live Demo / Portal' : 'Repository / Demo'}</span>
+                      <span>{p.links.demo ? 'Live Demo' : 'Repository'}</span>
                       <ExternalLink size={14} />
                     </a>
                   )}

@@ -2,7 +2,7 @@
 
 Status perombakan agar bisa dilanjutkan dari perangkat atau sesi AI lain. Tidak berisi rahasia.
 
-Terakhir diperbarui: 28 November 2026 (Fase 0 selesai; menunggu keputusan pemilik untuk Fase 1+).
+Terakhir diperbarui: 28 November 2026 (Fase 0 & keputusan isi selesai; berikutnya Fase 1 sisa → Fase 2).
 
 ## 1. Tentang project
 - Portfolio pribadi, React 19 + Vite 7, JSX, tanpa backend. Data semua isi di `src/data/personalData.js`.
@@ -31,12 +31,16 @@ Terakhir diperbarui: 28 November 2026 (Fase 0 selesai; menunggu keputusan pemili
 - `netlify.toml`: CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy; cache 1 tahun untuk `/assets/*` (nama berkas ber-hash).
 - `pdf-parse` (devDependency tak terpakai) dihapus. Uji UI `e2e/smoke.mjs` ditambahkan (40 cek, 4 matriks).
 
-## 4. Keputusan yang ditunggu dari pemilik
-1. **CV (`public/resume.pdf`)**: memuat alamat rumah lengkap, ringkasan lama ("IT Enthusiast… PHP"), belum menyebut CES/CNT, ukuran 7,1 MB. Perlu CV baru dari pemilik (tanpa alamat rumah, < 1 MB).
-2. **Detail proyek internal Bank Mandiri** (CES Wholesale Ekosistem v2: ENDBAL, CIF, kontrak API; Livin' Bullion: radius geofence MDT, mekanisme anti-titip): apakah boleh dipublikasikan? Usul: tulis setingkat dampak, tanpa detail teknis internal.
-3. **Klaim yang belum bisa diverifikasi**: badge "Verified Enterprise Profile", "Data synchronized from official LinkedIn verification export", "Most Outstanding Student", persentase skill (95%, 96%…), "325+ attendees", "Zero Spoofing", FinGrow & CNT Presentation (repo tidak ditemukan). Usul: hapus label "verified" & bar persentase, sisanya dikonfirmasi pemilik.
-4. **Tambah Bapekkris Mandiri** (https://bapekkris-mandiri.netlify.app, repo publik) sebagai proyek unggulan? Kartu FinGrow/Livin'/CNT Presentation tanpa link nyata — tetap atau diturunkan?
-5. Bahasa situs tetap Inggris? Tenggat?
+## 4. Keputusan pemilik (28 Nov 2026) — sudah diterapkan
+| # | Topik | Keputusan |
+|---|---|---|
+| 1 | CV `resume.pdf` (alamat rumah, isi lama, 7,1 MB) | **Ditunda** — tetap CV lama sampai pemilik mengirim yang baru |
+| 2 | Detail proyek internal Bank Mandiri | Ditulis setingkat dampak: nama CES, ENDBAL, CIF, MTD/MOM/YTD/YOY, MDT, radius 500 m, "anti-titip", NIP dihapus |
+| 3 | Klaim tak terverifikasi | Label "Verified…", "synchronized from LinkedIn verification export", bar & level skill dihapus (skill jadi chip); klaim mutlak ("Zero Spoofing", "zero audio lag", "Hardware-level") dihapus; FinGrow, Livin', CNT Presentation tanpa repo publik → "Private Repository" (tidak lagi menautkan profil GitHub seolah repo). Fakta milik pemilik (Most Outstanding, 325+ peserta, IPK) dipertahankan |
+| 4 | Bapekkris | Ditambahkan sebagai proyek unggulan (screenshot `bapekkris.jpg`, link live + repo) |
+| 5 | Bahasa | Inggris (tidak diubah). Tenggat: ditanyakan ke pemilik |
+
+Catatan: screenshot `cntitapd.png` masih desain CNT lama — ganti setelah redesign CNT Fase 3 selesai.
 
 ## 5. Catatan teknis
 - Uji: `npm i --no-save playwright` lalu `npx vite preview --port 4173 &` dan `node e2e/smoke.mjs [URL]`.

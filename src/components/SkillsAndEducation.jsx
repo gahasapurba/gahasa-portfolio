@@ -27,19 +27,13 @@ export default function SkillsAndEducation() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-              {PERSONAL_DATA.skills.backend.map((sk, i) => (
-                <div key={i}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.35rem' }}>
-                    <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>{sk.name}</span>
-                    <span style={{ color: 'var(--gold-light)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{sk.level}</span>
-                  </div>
-                  <div style={{ height: '4px', background: 'var(--border-subtle)', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ width: `${sk.proficiency}%`, height: '100%', background: 'linear-gradient(90deg, #f59e0b, #fbbf24)', borderRadius: '2px' }} />
-                  </div>
-                </div>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
+              {PERSONAL_DATA.skills.backend.map((skill) => (
+                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
+                  {skill}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Frontend & UX */}
@@ -54,19 +48,13 @@ export default function SkillsAndEducation() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-              {PERSONAL_DATA.skills.frontend.map((sk, i) => (
-                <div key={i}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.35rem' }}>
-                    <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>{sk.name}</span>
-                    <span style={{ color: 'var(--cyan-accent)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{sk.level}</span>
-                  </div>
-                  <div style={{ height: '4px', background: 'var(--border-subtle)', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ width: `${sk.proficiency}%`, height: '100%', background: 'linear-gradient(90deg, #0284c7, #38bdf8)', borderRadius: '2px' }} />
-                  </div>
-                </div>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
+              {PERSONAL_DATA.skills.frontend.map((skill) => (
+                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
+                  {skill}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Architecture & Security */}
@@ -81,19 +69,13 @@ export default function SkillsAndEducation() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-              {PERSONAL_DATA.skills.architecture.map((sk, i) => (
-                <div key={i}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.35rem' }}>
-                    <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>{sk.name}</span>
-                    <span style={{ color: '#c084fc', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{sk.level}</span>
-                  </div>
-                  <div style={{ height: '4px', background: 'var(--border-subtle)', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ width: `${sk.proficiency}%`, height: '100%', background: 'linear-gradient(90deg, #9333ea, #c084fc)', borderRadius: '2px' }} />
-                  </div>
-                </div>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
+              {PERSONAL_DATA.skills.architecture.map((skill) => (
+                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
+                  {skill}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
         </div>
@@ -133,7 +115,7 @@ export default function SkillsAndEducation() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
                 <Quote size={24} color="var(--cyan-accent)" />
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)' }}>LinkedIn Endorsement</h3>
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)' }}>Recommendation</h3>
               </div>
 
               {PERSONAL_DATA.recommendations.map((rec, rIdx) => (
@@ -149,16 +131,21 @@ export default function SkillsAndEducation() {
                       {rec.role} &bull; {rec.company}
                     </div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', marginTop: '0.25rem' }}>
-                      {rec.relation} &bull; Verified on LinkedIn ({rec.date})
+                      {rec.relation} &bull; LinkedIn recommendation, {rec.date}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: 'var(--text-faint)', textAlign: 'center' }}>
-              Data synchronized from official LinkedIn verification export.
-            </div>
+            <a
+              href={PERSONAL_DATA.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: 'var(--cyan-accent)', textAlign: 'center', textDecoration: 'none', fontWeight: 600 }}
+            >
+              View on LinkedIn &rarr;
+            </a>
           </div>
 
         </div>

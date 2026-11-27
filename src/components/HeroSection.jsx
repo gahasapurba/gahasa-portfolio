@@ -162,8 +162,8 @@ export default function HeroSection() {
 
               {/* Live Status Tagline */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                <ShieldCheck size={18} color="#22c55e" />
-                <span>Verified Enterprise Profile & Corporate Culture Network Lead</span>
+                <ShieldCheck size={18} color="#22c55e" style={{ flexShrink: 0 }} />
+                <span>Software Engineer at Bank Mandiri &amp; Pimpro Creative Media, Culture Network Team IT APD</span>
               </div>
             </div>
           </div>
