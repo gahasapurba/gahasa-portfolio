@@ -2,7 +2,7 @@
 
 Status perombakan agar bisa dilanjutkan dari perangkat atau sesi AI lain. Tidak berisi rahasia.
 
-Terakhir diperbarui: 28 November 2026 (Fase 0 & keputusan isi selesai; berikutnya Fase 1 sisa → Fase 2).
+Terakhir diperbarui: 28 November 2026 (Fase 0, 1, 2 selesai; berikutnya Fase 3 redesign). Tidak ada tenggat.
 
 ## 1. Tentang project
 - Portfolio pribadi, React 19 + Vite 7, JSX, tanpa backend. Data semua isi di `src/data/personalData.js`.
@@ -42,7 +42,21 @@ Terakhir diperbarui: 28 November 2026 (Fase 0 & keputusan isi selesai; berikutny
 
 Catatan: screenshot `cntitapd.png` masih desain CNT lama — ganti setelah redesign CNT Fase 3 selesai.
 
+## 4b. Fase 1 — selesai (28 Nov 2026)
+Tidak ada backend, jadi cakupannya: header keamanan (Fase 0), akurasi seluruh klaim & kerahasiaan isi proyek internal (bagian 4). Sisa: CV baru (ditunda pemilik).
+
+## 4c. Fase 2 — Arsitektur ✅ selesai (28 Nov 2026)
+- **TypeScript strict** untuk seluruh `src/` (`tsconfig.json` browser, `tsconfig.node.json` untuk tes & `vite.config.ts`). Tipe data di `src/types.ts`; `PROJECT_CATEGORIES` jadi satu sumber untuk filter & validasi.
+- **Pecah komponen duplikat**: `experience/TimelineCard` + `TabButton` (kartu kerja & organisasi dulu dua blok ±65 baris yang hampir sama), `projects/ProjectCard`, `skills/SkillPillar` (3 pilar), `contact/ContactChannel` (4 baris) & `FormField` (3 field). Logika di `src/lib/theme.ts` (aman bila localStorage diblokir) & `src/lib/whatsapp.ts`.
+- **Vitest** (`npm test`, 13 uji): id unik, kategori valid, gambar ada, link https & bukan localhost, link GitHub ke repo (bukan profil), proyek internal tanpa link, larangan istilah internal/klaim tak terverifikasi/data pribadi, nomor WA konsisten, builder pesan WA.
+- **ESLint** (`npm run lint`): typescript-eslint + react-hooks.
+- **CI** `.github/workflows/ci.yml`: lint → test → build → uji UI 4 matriks (screenshot jadi artifact 7 hari).
+- Bukti tanpa perubahan tampilan: DOM `#root` identik di 18 keadaan (`e2e/dom-snapshot.mjs`), uji UI lulus.
+
+## 4d. Fase 3 — Redesign (berikutnya)
+Usul alur seperti CNT: buat 2–3 mockup konsep (web/mobile, terang/gelap) untuk dipilih pemilik, lalu rilis per bagian (Navbar+Hero → Experience → Projects → Skills → Contact). Sekaligus: ganti ±400 inline style dengan kelas/token CSS, hover lewat CSS (bukan JS), label form `htmlFor`, tab ber-ARIA, menu ponsel tutup dengan Esc, tema ikut OS sampai dipilih, `prefers-reduced-motion` untuk confetti, perbaiki badge kategori yang terlipat, audit axe WCAG AA = 0.
+
 ## 5. Catatan teknis
-- Uji: `npm i --no-save playwright` lalu `npx vite preview --port 4173 &` dan `node e2e/smoke.mjs [URL]`.
+- Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Cacat visual yang tercatat untuk Fase 3: di kartu proyek desktop, badge kategori terlipat dua baris karena berdesakan dengan teks metrik; link "Repository / Demo" terlipat.
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).

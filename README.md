@@ -2,6 +2,7 @@
 
 [![Production](https://img.shields.io/badge/Production-gahasapurba.com-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gahasapurba.com)
 [![Netlify Status](https://img.shields.io/badge/Netlify-Deployed-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://gahasa-purba-portfolio.netlify.app)
+[![CI](https://github.com/gahasapurba/gahasa-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/gahasapurba/gahasa-portfolio/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -28,10 +29,11 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend Framework** | [React 19](https://react.dev/) + [Vite 7](https://vitejs.dev/) |
+| **Frontend Framework** | [React 19](https://react.dev/) + [Vite 7](https://vitejs.dev/) + TypeScript (strict) |
 | **Styling & Theming** | Vanilla CSS Design Tokens (Dark / Light Theme, Glassmorphism, CSS Grid) |
 | **Icons & Effects** | [Lucide React](https://lucide.dev/), [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) |
 | **Typography** | Cinzel, Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
+| **Quality** | Vitest (data & content rules), ESLint, Playwright UI smoke tests (4 matrices), GitHub Actions CI |
 | **Deployment & Hosting** | [Netlify](https://www.netlify.com/) with Custom Domain & Automated Edge Routing |
 
 ---
@@ -40,29 +42,28 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 
 ```text
 gahasa-portfolio/
-├── public/
-│   ├── images/
-│   │   ├── gahasa-avatar.png     # Official profile photo
-│   │   └── projects/             # High-res project thumbnails & screenshots
-│   └── resume.pdf                # Downloadable CV/Resume
+├── .github/workflows/ci.yml      # Lint, test, build & UI smoke tests on every push
+├── e2e/
+│   ├── smoke.mjs                 # Playwright checks: web/mobile × light/dark
+│   └── dom-snapshot.mjs          # DOM snapshots to prove refactors keep the UI identical
+├── public/                       # Avatar, project screenshots, resume.pdf
 ├── src/
 │   ├── components/
-│   │   ├── Navbar.jsx            # Responsive header with theme toggle & mobile drawer
-│   │   ├── HeroSection.jsx       # Executive summary, badges & quick actions
-│   │   ├── ExperienceSection.jsx # Tabbed Professional & Organizational timeline
-│   │   ├── ProjectsSection.jsx   # Filterable showcase with screenshots & demo links
-│   │   ├── SkillsAndEducation.jsx# 3-pillar skills, education pedigree & endorsements
-│   │   └── ContactFooter.jsx     # Direct WhatsApp & communication channels
-│   ├── data/
-│   │   └── personalData.js       # Master career data, credentials & project metadata
-│   ├── styles/
-│   │   └── globals.css           # Design tokens, themes & media queries
-│   ├── App.jsx                   # Root application container & theme provider
-│   └── main.jsx                  # Application entry point
-├── index.html                    # SEO tags, OpenGraph metadata & fonts
-├── netlify.toml                  # Netlify build & rewrite configuration
-├── package.json
-└── vite.config.js
+│   │   ├── Navbar.tsx, HeroSection.tsx, ExperienceSection.tsx,
+│   │   │   ProjectsSection.tsx, SkillsAndEducation.tsx, ContactFooter.tsx
+│   │   ├── experience/           # TimelineCard, TabButton
+│   │   ├── projects/             # ProjectCard
+│   │   ├── skills/               # SkillPillar
+│   │   └── contact/              # ContactChannel, FormField
+│   ├── data/personalData.ts      # All career, project & contact content
+│   ├── lib/                      # theme.ts, whatsapp.ts
+│   ├── __tests__/                # Vitest: data integrity & content rules
+│   ├── styles/globals.css        # Design tokens, themes & media queries
+│   ├── types.ts                  # Content types & project categories
+│   ├── App.tsx
+│   └── main.tsx
+├── netlify.toml                  # Build, SPA rewrite, security headers, caching
+└── vite.config.ts
 ```
 
 ---
@@ -92,9 +93,18 @@ gahasa-portfolio/
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. **Build for production:**
+4. **Check & build:**
    ```bash
-   npm run build
+   npm run lint
+   npm test
+   npm run build        # strict typecheck + production build
+   ```
+
+5. **UI smoke tests (optional):**
+   ```bash
+   npx playwright install chromium
+   npx vite preview --port 4173 &
+   node e2e/smoke.mjs
    ```
    The production-ready artifacts will be generated in the `dist/` directory.
 

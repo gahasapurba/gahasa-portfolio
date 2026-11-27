@@ -1,6 +1,5 @@
-import React from 'react';
 import { PERSONAL_DATA } from '../data/personalData';
-import { ShieldCheck, MapPin, Download, ArrowUpRight, Award, Building2, FileText, MessageSquare } from 'lucide-react';
+import { ShieldCheck, MapPin, ArrowUpRight, Award, Building2, FileText, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function HeroSection() {

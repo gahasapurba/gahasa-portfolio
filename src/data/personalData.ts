@@ -1,4 +1,6 @@
-export const PERSONAL_DATA = {
+import type { PersonalData } from "../types";
+
+export const PERSONAL_DATA: PersonalData = {
   fullName: "Gahasa Timothius B.P. Purba",
   shortName: "Gahasa Purba",
   headline: "Software Engineer Assistant Manager of IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk",

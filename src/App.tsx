@@ -1,24 +1,13 @@
-import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsAndEducation from './components/SkillsAndEducation';
 import ContactFooter from './components/ContactFooter';
+import { useTheme } from './lib/theme';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('gahasa_theme') || 'dark';
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('gahasa_theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div style={{ position: 'relative', overflowX: 'hidden' }}>

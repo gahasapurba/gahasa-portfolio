@@ -1,6 +1,6 @@
-import React from 'react';
 import { PERSONAL_DATA } from '../data/personalData';
 import { Server, Code2, Cpu, GraduationCap, Quote } from 'lucide-react';
+import SkillPillar from './skills/SkillPillar';
 
 export default function SkillsAndEducation() {
   return (
@@ -15,68 +15,27 @@ export default function SkillsAndEducation() {
         {/* 3 Skill Pillars */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem', marginBottom: '4rem' }}>
           
-          {/* Backend & Core */}
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: 'var(--gold-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Server size={20} color="var(--gold-light)" />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>Enterprise Backend</h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>Java, Spring Boot, Microservices</span>
-              </div>
-            </div>
-
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
-              {PERSONAL_DATA.skills.backend.map((skill) => (
-                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Frontend & UX */}
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: 'var(--cyan-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Code2 size={20} color="var(--cyan-accent)" />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>Modern Frontend & UX</h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>React, Next.js, Glassmorphism</span>
-              </div>
-            </div>
-
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
-              {PERSONAL_DATA.skills.frontend.map((skill) => (
-                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Architecture & Security */}
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: 'rgba(168, 85, 247, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Cpu size={20} color="#c084fc" />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>Architecture & Security</h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>Fintech Logic, Geofencing, Cryptography</span>
-              </div>
-            </div>
-
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none' }}>
-              {PERSONAL_DATA.skills.architecture.map((skill) => (
-                <li key={skill} className="badge badge-ghost" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)', color: 'var(--text-main)' }}>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <SkillPillar
+            icon={<Server size={20} color="var(--gold-light)" />}
+            iconBackground="var(--gold-glow)"
+            title="Enterprise Backend"
+            subtitle="Java, Spring Boot, Microservices"
+            skills={PERSONAL_DATA.skills.backend}
+          />
+          <SkillPillar
+            icon={<Code2 size={20} color="var(--cyan-accent)" />}
+            iconBackground="var(--cyan-glow)"
+            title="Modern Frontend & UX"
+            subtitle="React, Next.js, Glassmorphism"
+            skills={PERSONAL_DATA.skills.frontend}
+          />
+          <SkillPillar
+            icon={<Cpu size={20} color="#c084fc" />}
+            iconBackground="rgba(168, 85, 247, 0.15)"
+            title="Architecture & Security"
+            subtitle="Fintech Logic, Geofencing, Cryptography"
+            skills={PERSONAL_DATA.skills.architecture}
+          />
 
         </div>
 

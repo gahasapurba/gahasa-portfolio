@@ -1,5 +1,5 @@
 // Uji asap UI: 4 matriks (Web/Mobile × Terang/Gelap).
-// Pakai: npm i --no-save playwright && node e2e/smoke.mjs [URL]  (default http://localhost:4173)
+// Pakai: npx vite preview --port 4173 & lalu node e2e/smoke.mjs [URL]  (default http://localhost:4173)
 // Screenshot disimpan ke e2e/out/ (diabaikan Git).
 import { chromium, devices } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -22,7 +22,7 @@ const check = (ok, label) => { console.log(`${ok ? 'LULUS' : 'GAGAL'}  ${label}`
 const browser = await chromium.launch();
 for (const m of matrices) {
   const context = await browser.newContext({ ...m.ctx, colorScheme: m.theme });
-  await context.addInitScript((t) => { try { localStorage.setItem('gahasa_theme', t); } catch {} }, m.theme);
+  await context.addInitScript((t) => { try { localStorage.setItem('gahasa_theme', t); } catch { /* penyimpanan diblokir */ } }, m.theme);
   const page = await context.newPage();
   const errors = [];
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });

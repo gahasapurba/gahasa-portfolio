@@ -1,9 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { PERSONAL_DATA } from '../data/personalData';
+import type { Theme } from '../lib/theme';
 import { ExternalLink, Sparkles, Menu, X, Sun, Moon, FileText } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-export default function Navbar({ theme, toggleTheme }) {
+interface NavbarProps {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+export default function Navbar({ theme, toggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -123,8 +129,8 @@ export default function Navbar({ theme, toggleTheme }) {
                   fontWeight: 500,
                   transition: 'color 0.2s'
                 }}
-                onMouseEnter={(e) => (e.target.style.color = 'var(--text-main)')}
-                onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-main)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
               >
                 {l.label}
               </a>

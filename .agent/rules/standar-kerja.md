@@ -10,10 +10,10 @@ Panduan bagi pengembang dan agen AI. Diadaptasi dari bapekkris-web dan cntitapd-
 
 ## Siklus kerja
 1. `git pull origin main` sebelum mulai (dikerjakan lintas laptop).
-2. Ubah kode → `npm run build` harus lulus.
-3. Uji UI 4 matriks: `npm i --no-save playwright`, `npx vite preview --port 4173 &`, `node e2e/smoke.mjs` (Web 1366×900 & Mobile 440×956 iPhone 17 Pro Max, terang & gelap). Periksa juga screenshot di `e2e/out/` (kotak meluap, teks keluar kartu).
+2. Ubah kode → `npm run lint`, `npm test` (Vitest: integritas data & aturan isi), `npm run build` (typecheck strict + build) harus lulus.
+3. Uji UI 4 matriks: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs` (Web 1366×900 & Mobile 440×956 iPhone 17 Pro Max, terang & gelap). Periksa screenshot di `e2e/out/` (kotak meluap, teks keluar kartu). Untuk refactor tanpa perubahan tampilan: rekam `node e2e/dom-snapshot.mjs before.json` sebelum dan `after.json` sesudah, lalu pastikan identik.
 4. Matikan semua proses (zero background task).
-5. Commit & push ke `main` → Netlify deploy → jalankan `node e2e/smoke.mjs https://gahasapurba.com` untuk verifikasi produksi.
+5. Commit & push ke `main` → CI GitHub Actions (lint, test, build, uji UI) harus hijau → Netlify deploy → jalankan `node e2e/smoke.mjs https://gahasapurba.com` untuk verifikasi produksi.
 
 ## Aturan isi
 - Situs publik untuk perekrut: **setiap klaim harus benar dan bisa diverifikasi** (fitur, angka, teknologi, link). Klaim karier diubah hanya atas persetujuan pemilik.
