@@ -2,58 +2,53 @@ import { useState } from 'react';
 import { PERSONAL_DATA } from '../data/personalData';
 import { PROJECT_CATEGORIES } from '../types';
 import type { ProjectCategory } from '../types';
-import ProjectCard from './projects/ProjectCard';
+import ProjectRow from './projects/ProjectRow';
+import SectionHead from './ui/SectionHead';
+import Tabs from './ui/Tabs';
 
-type Filter = 'All' | ProjectCategory;
+type Filter = 'all' | ProjectCategory;
 
-const FILTERS: Filter[] = ['All', ...PROJECT_CATEGORIES];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const FILTERS: { id: string; label: string; value: Filter }[] = [
+  { id: 'all', label: 'All', value: 'all' },
+  ...PROJECT_CATEGORIES.map((c) => ({ id: slug(c), label: c, value: c })),
+];
 
 export default function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState<Filter>('All');
+  const [filterId, setFilterId] = useState('all');
+  const [showAll, setShowAll] = useState(false);
+  const filter = FILTERS.find((f) => f.id === filterId)!.value;
 
-  const filteredProjects = activeFilter === 'All'
-    ? PERSONAL_DATA.projects
-    : PERSONAL_DATA.projects.filter(p => p.category === activeFilter);
+  const inCategory = filter === 'all' ? PERSONAL_DATA.projects : PERSONAL_DATA.projects.filter((p) => p.category === filter);
+  // Tampilan "All" awalnya hanya proyek unggulan agar halaman tidak terlalu panjang.
+  const collapsed = filter === 'all' && !showAll;
+  const visible = collapsed ? inCategory.filter((p) => p.featured) : inCategory;
 
   return (
-    <section id="projects" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <div className="container">
-        <div className="section-tag">Engineered Artifacts</div>
-        <h2 className="section-title">Featured Projects & Systems</h2>
-        <p className="section-desc">
-          Architectural solutions ranging from wholesale banking API contracts to high-throughput live event systems, regional e-commerce, and educational platforms.
-        </p>
+    <section id="projects" className="container section" aria-labelledby="projects-title">
+      <SectionHead id="projects-title" title="Selected projects">
+        <Tabs label="Project category" items={FILTERS} value={filterId} onChange={setFilterId} panelIdPrefix="projects" />
+      </SectionHead>
+      <p className="section-intro">
+        From wholesale banking APIs to organization portals used across Bank Mandiri, plus earlier full-stack work.
+      </p>
 
-        {/* Filter Tabs */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '3rem' }}>
-          {FILTERS.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
-              className="btn"
-              style={{
-                fontSize: '0.85rem',
-                padding: '0.45rem 1rem',
-                borderRadius: '9999px',
-                background: activeFilter === cat ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'var(--border-subtle)',
-                color: activeFilter === cat ? '#000' : 'var(--text-muted)',
-                border: activeFilter === cat ? '1px solid #f59e0b' : '1px solid var(--border-subtle)',
-                cursor: 'pointer',
-                fontWeight: activeFilter === cat ? 700 : 500
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.75rem' }}>
-          {filteredProjects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </div>
+      <div id="projects-panel" role="tabpanel" aria-labelledby={`projects-tab-${filterId}`}>
+      <ul className="projects">
+        {visible.map((p) => (
+          <ProjectRow key={p.id} project={p} />
+        ))}
+      </ul>
       </div>
+
+      {collapsed && visible.length < inCategory.length && (
+        <div className="show-more">
+          <button type="button" className="btn" onClick={() => setShowAll(true)}>
+            Show all {inCategory.length} projects
+          </button>
+        </div>
+      )}
     </section>
   );
 }

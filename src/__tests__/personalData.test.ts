@@ -41,6 +41,12 @@ describe('data proyek', () => {
     }
   });
 
+  it('link demo bukan repo GitHub (label "Live demo" harus benar)', () => {
+    for (const p of projects) {
+      if (p.links.demo) expect(p.links.demo, p.id).not.toMatch(/github\.com/);
+    }
+  });
+
   it('proyek internal tidak punya link publik', () => {
     for (const p of projects.filter((x) => x.links.internal)) {
       expect(p.links.demo, p.id).toBeNull();

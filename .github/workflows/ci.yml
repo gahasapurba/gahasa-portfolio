@@ -23,12 +23,13 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - name: Uji UI 4 matriks
+      - name: Uji UI & aksesibilitas 4 matriks
         run: |
           npx playwright install --with-deps chromium
           npx vite preview --port 4173 --strictPort &
           for i in $(seq 1 30); do curl -sf http://localhost:4173 >/dev/null && break; sleep 1; done
           node e2e/smoke.mjs http://localhost:4173
+          node e2e/axe.mjs http://localhost:4173
       - name: Simpan screenshot
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,80 +1,56 @@
 import { useState } from 'react';
 import { PERSONAL_DATA } from '../data/personalData';
-import { Briefcase, Users } from 'lucide-react';
-import TimelineCard from './experience/TimelineCard';
-import TabButton from './experience/TabButton';
+import ExperienceRow from './experience/ExperienceRow';
+import SectionHead from './ui/SectionHead';
+import Tabs from './ui/Tabs';
 
 type Tab = 'work' | 'org';
 
+const TAB_ITEMS = [
+  { id: 'work' as const, label: `Professional (${PERSONAL_DATA.workExperiences.length})` },
+  { id: 'org' as const, label: `Leadership & Organizations (${PERSONAL_DATA.organizationalExperiences.length})` },
+];
+
 export default function ExperienceSection() {
-  const [activeTab, setActiveTab] = useState<Tab>('work');
+  const [tab, setTab] = useState<Tab>('work');
 
   return (
-    <section id="experience" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <div className="container">
-        <div className="section-tag">Trajectory & Leadership</div>
-        <h2 className="section-title">Experiences & Milestones</h2>
-        <p className="section-desc">
-          From fintech engineering internships and core mobile banking development to wholesale banking architecture and campus democratic leadership.
-        </p>
+    <section id="experience" className="container section" aria-labelledby="experience-title">
+      <SectionHead id="experience-title" title="Experience">
+        <Tabs label="Experience type" items={TAB_ITEMS} value={tab} onChange={setTab} panelIdPrefix="experience" />
+      </SectionHead>
 
-        {/* Tab Switcher */}
-        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2.5rem' }}>
-          <TabButton active={activeTab === 'work'} onClick={() => setActiveTab('work')} gradient={['#f59e0b', '#d97706']}>
-            <Briefcase size={16} />
-            <span>Professional Work ({PERSONAL_DATA.workExperiences.length})</span>
-          </TabButton>
-
-          <TabButton active={activeTab === 'org'} onClick={() => setActiveTab('org')} gradient={['#38bdf8', '#0284c7']}>
-            <Users size={16} />
-            <span>Organizational & Leadership ({PERSONAL_DATA.organizationalExperiences.length})</span>
-          </TabButton>
-        </div>
-
-        {/* Work Experiences Tab */}
-        {activeTab === 'work' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {PERSONAL_DATA.workExperiences.map((exp, idx) => (
-              <TimelineCard
-                key={idx}
-                role={exp.role}
-                badge={exp.badge}
-                tone={exp.isCurrent ? 'gold' : 'cyan'}
-                bulletTone="gold"
-                primaryOrg={exp.company}
-                secondaryOrg={exp.department}
+      <div id="experience-panel" role="tabpanel" aria-labelledby={`experience-tab-${tab}`}>
+      <ul className="rows">
+        {tab === 'work'
+          ? PERSONAL_DATA.workExperiences.map((exp) => (
+              <ExperienceRow
+                key={exp.company + exp.period}
+                current={exp.isCurrent}
                 period={exp.period}
-                location={exp.location}
+                role={exp.role}
+                badge={exp.isCurrent ? 'Current' : exp.badge === exp.role ? undefined : exp.badge}
+                org={`${exp.company} · ${exp.department}`}
+                meta={`${exp.type} · ${exp.location}`}
                 description={exp.description}
                 bullets={exp.bullets}
                 tags={exp.tags}
               />
-            ))}
-          </div>
-        )}
-
-        {/* Organizational Experiences Tab */}
-        {activeTab === 'org' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {PERSONAL_DATA.organizationalExperiences.map((org, idx) => (
-              <TimelineCard
-                key={idx}
-                role={org.role}
-                badge={org.badge}
-                tone="cyan"
-                bulletTone="cyan"
-                primaryOrg={org.organization}
-                secondaryOrg={org.institution}
+            ))
+          : PERSONAL_DATA.organizationalExperiences.map((org, i) => (
+              <ExperienceRow
+                key={org.organization + org.period}
+                current={i === 0 && /present/i.test(org.period)}
                 period={org.period}
-                location={org.location}
+                role={org.role}
+                org={org.organization}
+                meta={`${org.institution} · ${org.location}`}
                 description={org.description}
                 bullets={org.bullets}
                 tags={org.tags}
               />
             ))}
-          </div>
-        )}
-
+      </ul>
       </div>
     </section>
   );

@@ -293,7 +293,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["PHP", "Laravel", "MySQL", "RajaOngkir API", "Instagram API", "Bootstrap"],
       links: {
-        demo: "https://github.com/gahasapurba/meatnauli",
+        demo: null,
         github: "https://github.com/gahasapurba/meatnauli",
         internal: false,
         badge: "Live Community Project"
@@ -315,7 +315,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["PHP", "Laravel", "Midtrans Gateway", "Laravel Socialite", "MySQL"],
       links: {
-        demo: "https://github.com/gahasapurba/nusabelajar",
+        demo: null,
         github: "https://github.com/gahasapurba/nusabelajar",
         internal: false,
         badge: "Education Platform"
@@ -337,7 +337,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["Laravel", "Vue.js", "Payment Gateway", "MySQL", "REST API"],
       links: {
-        demo: "https://github.com/gahasapurba/laelaekalam-store",
+        demo: null,
         github: "https://github.com/gahasapurba/laelaekalam-store",
         internal: false,
         badge: "E-Commerce"
@@ -359,7 +359,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["PHP", "Laravel", "MySQL", "DOM PDF", "IT Del Core"],
       links: {
-        demo: "https://github.com/gahasapurba/sip-del",
+        demo: null,
         github: "https://github.com/gahasapurba/sip-del",
         internal: false,
         badge: "Campus System"
@@ -381,7 +381,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["PHP", "Laravel", "KawalCorona API", "Socialite", "MySQL"],
       links: {
-        demo: "https://github.com/gahasapurba/kawanpeduli",
+        demo: null,
         github: "https://github.com/gahasapurba/kawanpeduli",
         internal: false,
         badge: "Social Platform"
@@ -403,7 +403,7 @@ export const PERSONAL_DATA: PersonalData = {
       ],
       tech: ["PHP", "Laravel", "COPRAS Algorithm", "Decision Support", "MySQL"],
       links: {
-        demo: "https://github.com/gahasapurba/spk-jenis-pupuk",
+        demo: null,
         github: "https://github.com/gahasapurba/spk-jenis-pupuk",
         internal: false,
         badge: "Scientific DSS"

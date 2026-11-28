@@ -1,50 +1,32 @@
-import type { CSSProperties } from 'react';
-
-const LABEL_STYLE: CSSProperties = { display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.35rem' };
-
-const CONTROL_STYLE: CSSProperties = {
-  width: '100%',
-  padding: '0.75rem 1rem',
-  background: 'var(--input-bg)',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: '8px',
-  color: 'var(--text-main)',
-  fontFamily: 'inherit'
-};
-
 interface FormFieldProps {
   label: string;
   name: string;
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
-  /** 'textarea' untuk pesan; selain itu tipe <input>. */
   type: 'text' | 'email' | 'textarea';
+  autoComplete?: string;
+  maxLength: number;
 }
 
-export default function FormField({ label, name, value, onChange, placeholder, type }: FormFieldProps) {
+export default function FormField({ label, name, value, onChange, placeholder, type, autoComplete, maxLength }: FormFieldProps) {
+  const id = `contact-${name}`;
   return (
-    <div>
-      <label style={LABEL_STYLE}>{label}</label>
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
       {type === 'textarea' ? (
-        <textarea
-          name={name}
-          rows={4}
-          required
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          style={{ ...CONTROL_STYLE, resize: 'none' }}
-        />
+        <textarea id={id} name={name} rows={4} required maxLength={maxLength} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
       ) : (
         <input
+          id={id}
           type={type}
           name={name}
           required
+          maxLength={maxLength}
+          autoComplete={autoComplete}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          style={CONTROL_STYLE}
         />
       )}
     </div>

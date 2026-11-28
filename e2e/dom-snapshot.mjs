@@ -14,10 +14,10 @@ for (const [name, viewport] of [['web', { width: 1366, height: 900 }], ['mobile'
     const snap = async () => page.evaluate(() => document.documentElement.getAttribute('data-theme') + document.getElementById('root').innerHTML);
     const k = `${name}-${theme}`;
     result[`${k}:awal`] = await snap();
-    await page.getByRole('button', { name: /Organizational/ }).click();
+    await page.getByRole('tab', { name: /Leadership/ }).click();
     result[`${k}:tab-org`] = await snap();
     for (const cat of ['Fintech & Enterprise', 'Tool & Utility']) {
-      await page.getByRole('button', { name: cat, exact: true }).click();
+      await page.getByRole('tab', { name: cat, exact: true }).click();
       result[`${k}:filter-${cat}`] = await snap();
     }
     if (name === 'mobile') {

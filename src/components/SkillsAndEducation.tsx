@@ -1,114 +1,73 @@
 import { PERSONAL_DATA } from '../data/personalData';
-import { Server, Code2, Cpu, GraduationCap, Quote } from 'lucide-react';
-import SkillPillar from './skills/SkillPillar';
+import ExperienceRow from './experience/ExperienceRow';
+import SectionHead from './ui/SectionHead';
+
+const SKILL_GROUPS = [
+  { title: 'Backend', note: 'Java · Spring Boot', skills: PERSONAL_DATA.skills.backend },
+  { title: 'Frontend', note: 'React · TypeScript', skills: PERSONAL_DATA.skills.frontend },
+  { title: 'Domain & delivery', note: 'Banking · Security · CI/CD', skills: PERSONAL_DATA.skills.architecture },
+];
 
 export default function SkillsAndEducation() {
   return (
-    <section id="skills" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <div className="container">
-        <div className="section-tag">Capabilities & Pedigree</div>
-        <h2 className="section-title">Technical Mastery & Education</h2>
-        <p className="section-desc">
-          Rooted in formal software engineering fundamentals from IT Del and sharpened through high-scale wholesale banking deployments at Bank Mandiri.
-        </p>
-
-        {/* 3 Skill Pillars */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem', marginBottom: '4rem' }}>
-          
-          <SkillPillar
-            icon={<Server size={20} color="var(--gold-light)" />}
-            iconBackground="var(--gold-glow)"
-            title="Enterprise Backend"
-            subtitle="Java, Spring Boot, Microservices"
-            skills={PERSONAL_DATA.skills.backend}
-          />
-          <SkillPillar
-            icon={<Code2 size={20} color="var(--cyan-accent)" />}
-            iconBackground="var(--cyan-glow)"
-            title="Modern Frontend & UX"
-            subtitle="React, Next.js, Glassmorphism"
-            skills={PERSONAL_DATA.skills.frontend}
-          />
-          <SkillPillar
-            icon={<Cpu size={20} color="#c084fc" />}
-            iconBackground="rgba(168, 85, 247, 0.15)"
-            title="Architecture & Security"
-            subtitle="Fintech Logic, Geofencing, Cryptography"
-            skills={PERSONAL_DATA.skills.architecture}
-          />
-
-        </div>
-
-        {/* Education & Recommendation Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem' }}>
-          
-          {/* Education Block */}
-          <div className="glass-panel" style={{ padding: '2.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <GraduationCap size={24} color="var(--gold-light)" />
-              <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)' }}>Education</h3>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-              {PERSONAL_DATA.education.map((edu, idx) => (
-                <div key={idx} style={{ borderLeft: '2px solid var(--border-gold)', paddingLeft: '1rem' }}>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                    {edu.institution}
-                  </div>
-                  <div style={{ fontSize: '0.9rem', color: 'var(--gold-light)', fontWeight: 600, margin: '0.2rem 0' }}>
-                    {edu.degree}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem' }}>
-                    {edu.period} &bull; {edu.location} &bull; <strong style={{ color: 'var(--cyan-accent)' }}>{edu.honor}</strong>
-                  </div>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                    {edu.details}
-                  </div>
-                </div>
+    <section id="skills" className="container section" aria-labelledby="skills-title">
+      <SectionHead id="skills-title" title="Skills" />
+      <ul className="skill-groups">
+        {SKILL_GROUPS.map((g) => (
+          <li key={g.title} className="skill-group">
+            <h3>
+              {g.title}
+              <span>{g.note}</span>
+            </h3>
+            <ul className="chips">
+              {g.skills.map((s) => (
+                <li key={s} className="chip">
+                  {s}
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </li>
+        ))}
+      </ul>
 
-          {/* Recommendation from LinkedIn */}
-          <div className="glass-panel" style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <Quote size={24} color="var(--cyan-accent)" />
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)' }}>Recommendation</h3>
-              </div>
-
-              {PERSONAL_DATA.recommendations.map((rec, rIdx) => (
-                <div key={rIdx} style={{ background: 'var(--panel-inner-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
-                  <p style={{ fontStyle: 'italic', color: 'var(--text-main)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                    "{rec.text}"
-                  </p>
-                  <div>
-                    <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.95rem' }}>
-                      {rec.author}
-                    </div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--cyan-accent)' }}>
-                      {rec.role} &bull; {rec.company}
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', marginTop: '0.25rem' }}>
-                      {rec.relation} &bull; LinkedIn recommendation, {rec.date}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <a
-              href={PERSONAL_DATA.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: 'var(--cyan-accent)', textAlign: 'center', textDecoration: 'none', fontWeight: 600 }}
-            >
-              View on LinkedIn &rarr;
-            </a>
-          </div>
-
-        </div>
+      <div className="subhead">
+        <SectionHead id="education-title" title="Education" />
       </div>
+      <ul className="rows" aria-labelledby="education-title">
+        {PERSONAL_DATA.education.map((edu) => (
+          <ExperienceRow
+            key={edu.institution}
+            period={edu.period}
+            role={edu.institution}
+            badge={edu.honor}
+            org={edu.degree}
+            meta={edu.location}
+            description={edu.award ? `${edu.award}. ${edu.details}` : edu.details}
+            bullets={[]}
+            tags={[]}
+          />
+        ))}
+      </ul>
+
+      {PERSONAL_DATA.recommendations.length > 0 && (
+        <>
+          <div className="subhead">
+            <SectionHead id="recommendation-title" title="Recommendation" />
+          </div>
+          {PERSONAL_DATA.recommendations.map((rec) => (
+            <figure key={rec.author} className="quote">
+              <blockquote>“{rec.text}”</blockquote>
+              <figcaption>
+                <strong>{rec.author}</strong>
+                {rec.role}, {rec.company} · {rec.relation} · LinkedIn recommendation, {rec.date} ·{' '}
+                <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer">
+                  View on LinkedIn
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </>
+      )}
     </section>
   );
 }

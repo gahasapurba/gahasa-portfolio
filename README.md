@@ -15,13 +15,13 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 
 ## 🌟 Key Highlights & Architecture
 
-- **Dark Obsidian & Minimalist Light Theme**: Tailored financial-tech aesthetics with custom CSS design tokens, smooth glassmorphism, gold accents, and persistent state (`localStorage`).
+- **Obsidian & Gold, Dark and Light**: Minimal typographic layout with gold accents; the theme follows the OS until the visitor picks one, with no flash on load.
 - **Comprehensive Career & Leadership Timeline**:
   - **Work Experience**: Bank Mandiri (IT Wholesale Banking), PT. Infosys Solusi Terpadu (BSI Mobile Banking), PT. Investree Radhika Jaya (Fintech Marketplace - Top 3 Best Apprentice).
   - **Organizational Milestones**: Chairman of KPU Del (pioneered the Unique Voting Code/UVC system), Deputy Head of KOMINFO BEM IT Del, GDSC Core Team, and Pimpro Creative Media CNT IT APD.
-- **Featured Project Showcase**: Highlighting real-world enterprise banking APIs, event security platforms with geofencing & device fingerprinting, and community web applications with interactive screenshots and live links.
+- **Project Showcase**: Organization portals used across Bank Mandiri (CNT IT APD, Bapekkris), banking backend work described at impact level, and earlier full-stack projects, filterable by category.
 - **Direct Engagement Channels**: Instant WhatsApp direct chat redirection, integrated CV/resume download, Linktree hub, and social channels.
-- **Fully Responsive & Fluid**: Adaptive layouts with zero overflow, optimized mobile navigation drawer, and crisp typography.
+- **Responsive & Accessible**: Tested on web and mobile in both themes; WCAG 2.1 AA audit with 0 violations, keyboard-friendly tabs and menu, reduced-motion support.
 
 ---
 
@@ -30,10 +30,10 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend Framework** | [React 19](https://react.dev/) + [Vite 7](https://vitejs.dev/) + TypeScript (strict) |
-| **Styling & Theming** | Vanilla CSS Design Tokens (Dark / Light Theme, Glassmorphism, CSS Grid) |
+| **Styling & Theming** | Vanilla CSS design tokens, obsidian & gold dark/light themes that follow the OS until chosen |
 | **Icons & Effects** | [Lucide React](https://lucide.dev/), [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) |
-| **Typography** | Cinzel, Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
-| **Quality** | Vitest (data & content rules), ESLint, Playwright UI smoke tests (4 matrices), GitHub Actions CI |
+| **Typography** | Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
+| **Quality** | Vitest (data & content rules), ESLint, Playwright UI smoke tests & axe WCAG 2.1 AA audit (4 matrices), GitHub Actions CI |
 | **Deployment & Hosting** | [Netlify](https://www.netlify.com/) with Custom Domain & Automated Edge Routing |
 
 ---
@@ -45,18 +45,18 @@ gahasa-portfolio/
 ├── .github/workflows/ci.yml      # Lint, test, build & UI smoke tests on every push
 ├── e2e/
 │   ├── smoke.mjs                 # Playwright checks: web/mobile × light/dark
+│   ├── axe.mjs                   # WCAG 2.1 AA audit (axe-core), 4 matrices
 │   └── dom-snapshot.mjs          # DOM snapshots to prove refactors keep the UI identical
 ├── public/                       # Avatar, project screenshots, resume.pdf
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.tsx, HeroSection.tsx, ExperienceSection.tsx,
-│   │   │   ProjectsSection.tsx, SkillsAndEducation.tsx, ContactFooter.tsx
-│   │   ├── experience/           # TimelineCard, TabButton
-│   │   ├── projects/             # ProjectCard
-│   │   ├── skills/               # SkillPillar
-│   │   └── contact/              # ContactChannel, FormField
+│   │   │   ProjectsSection.tsx, SkillsAndEducation.tsx, ContactSection.tsx
+│   │   ├── experience/ExperienceRow.tsx, projects/ProjectRow.tsx
+│   │   ├── contact/FormField.tsx
+│   │   └── ui/                   # Tabs (ARIA), SectionHead
 │   ├── data/personalData.ts      # All career, project & contact content
-│   ├── lib/                      # theme.ts, whatsapp.ts
+│   ├── lib/                      # theme.ts, motion.ts, whatsapp.ts
 │   ├── __tests__/                # Vitest: data integrity & content rules
 │   ├── styles/globals.css        # Design tokens, themes & media queries
 │   ├── types.ts                  # Content types & project categories
@@ -105,6 +105,7 @@ gahasa-portfolio/
    npx playwright install chromium
    npx vite preview --port 4173 &
    node e2e/smoke.mjs
+   node e2e/axe.mjs
    ```
    The production-ready artifacts will be generated in the `dist/` directory.
 

@@ -60,19 +60,21 @@ for (const m of matrices) {
   check(imgs.length === 0, `${p} semua gambar termuat ${imgs.join(' ')}`);
 
   // Tab pengalaman
-  await page.getByRole('button', { name: /Organizational/ }).click();
+  await page.getByRole('tab', { name: /Leadership/ }).click();
   check(await page.getByText('Chairman (Ketua Umum)').isVisible(), `${p} tab Organisasi menampilkan data`);
 
   // Isi: Bapekkris tampil, tanpa klaim 'Verified', tanpa link proyek palsu ke profil GitHub
-  check(await page.getByText('Bapekkris Mandiri Official Web Portal').isVisible(), `${p} kartu Bapekkris tampil`);
+  check(await page.getByRole('heading', { name: 'Bapekkris Mandiri Official Web Portal' }).isVisible(), `${p} kartu Bapekkris tampil`);
   check((await page.getByText(/Verified/).count()) === 0, `${p} tidak ada klaim 'Verified'`);
   const profileOnly = await page.evaluate(() => [...document.querySelectorAll('#projects a[href]')].filter((a) => a.getAttribute('href') === 'https://github.com/gahasapurba').length);
   check(profileOnly === 0, `${p} kartu proyek tidak menautkan profil GitHub sebagai repo`);
 
   // Filter proyek
-  await page.getByRole('button', { name: 'Tool & Utility', exact: true }).click();
+  await page.getByRole('tab', { name: 'Tool & Utility', exact: true }).click();
   check(await page.getByText(/QuickDrop/).first().isVisible(), `${p} filter proyek berfungsi`);
-  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await page.getByRole('tab', { name: 'All', exact: true }).click();
+  await page.getByRole('button', { name: /Show all \d+ projects/ }).click();
+  check(await page.getByText(/QuickDrop/).first().isVisible(), `${p} tombol tampilkan semua proyek berfungsi`);
 
   // Menu ponsel
   if (m.name.startsWith('mobile')) {
