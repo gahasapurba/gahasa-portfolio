@@ -92,6 +92,13 @@ Belum:
 - Catatan: screenshot halaman penuh WebKit tidak selalu mulai dari atas (keanehan WebKit); cek tata letak J01–J04 memakai DOM, bukan screenshot.
 - Manual untuk pemilik: M01 buka di iPhone asli, M02 kirim formulir dari HP sampai WhatsApp terbuka, M03 pratinjau link di WhatsApp/LinkedIn.
 
+## 4g. Sinkron LinkedIn, CV baru, CLS font, Lighthouse (4 Des 2026)
+- Konten disesuaikan dengan ekspor LinkedIn terbaru (hanya file profil yang dibaca): headline Assistant Manager IT AI & Automation Development, 8 pengalaman kerja dengan periode & departemen persis, CNT Head of Creative Media Division (Okt 2026–sekarang), proyek internal "Branch Performance Analytics Microservices".
+- Keputusan pemilik: TensorFlow/PyTorch/UiPath/Power Automate/Go TIDAK dicantumkan sampai benar-benar dipakai.
+- CV: `npm run cv` (scripts/build-cv.mjs) merender `public/resume.pdf` A4 2 halaman (~393 KB) dari `personalData.ts` + `cvData.ts` (sertifikasi & bahasa). Foto dari `scripts/cv-photo.png`.
+- CLS produksi 0,142 (font swap di .hero-lead) → @font-face "Jakarta Fallback" dengan size-adjust + preload woff2 utama (plugin `preload-fonts` di vite.config.ts).
+- M04 kini menjalankan Lighthouse 12 (devDependency): ambang Performance ≥ 90, kategori lain ≥ 95.
+
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).

@@ -1,3 +1,14 @@
+/* Font cadangan berukuran sama dengan Plus Jakarta Sans (diukur 4 Des 2026: lebar 102,1% Arial),
+   supaya teks tidak bergeser (CLS) saat font asli selesai dimuat. */
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 102.1%;
+  ascent-override: 101.9%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+
 /* Konsep D (Fase 3): tata letak minimal + identitas obsidian & emas.
    Kontras teks diuji WCAG AA di kedua tema. */
 :root {
@@ -15,7 +26,7 @@
   --nav-bg: rgba(247, 245, 240, 0.92);
   --shadow: 0 1px 2px rgba(22, 19, 13, 0.04);
 
-  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 14px;
   --container: 920px;

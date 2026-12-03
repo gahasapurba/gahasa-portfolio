@@ -4,7 +4,8 @@
 // Hasil: e2e/out/master-checklist.json + .csv, screenshot e2e/out/mc-<matriks>.png
 import { chromium, webkit, devices } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const BASE = (process.argv[2] || 'https://gahasapurba.com').replace(/\/$/, '');
@@ -175,10 +176,10 @@ add('D03', 'Hero', 'Tombol "Download resume" dan "WhatsApp"', 'Menuju /resume.pd
 });
 
 // ---------- E. Pengalaman ----------
-add('E01', 'Pengalaman', 'Tab Professional (bawaan)', '3 pengalaman kerja, Bank Mandiri paling atas', async ({ page }) => {
+add('E01', 'Pengalaman', 'Tab Professional (bawaan)', '8 pengalaman kerja, posisi IT AI & Automation (Bank Mandiri) paling atas', async ({ page }) => {
   const items = page.locator('#experience-panel li.exp, #experience-panel > ul > li');
   const n = await items.count(); const first = await items.first().textContent();
-  return expectTrue(n === 3 && /Bank Mandiri/.test(first ?? ''), `jumlah ${n}`);
+  return expectTrue(n === 8 && /AI & Automation/.test(first ?? '') && /Bank Mandiri/.test(first ?? ''), `jumlah ${n}`);
 });
 add('E02', 'Pengalaman', 'Klik tab Leadership', '4 pengalaman organisasi, termasuk CNT dan Chairman KPU', async ({ page }) => {
   await page.getByRole('tab', { name: /Leadership/ }).click();
@@ -229,7 +230,7 @@ add('F04', 'Proyek', 'Gambar proyek', 'Semua gambar WebP termuat, lazy-load, pun
   return expectTrue(n >= 8 && !bad.length, `bermasalah: ${bad.join(', ')} (total ${n})`, `${n} gambar`);
 });
 add('F05', 'Proyek', 'Proyek internal Bank Mandiri', 'Tanpa link; label "Enterprise Internal"', async ({ page }) => {
-  const card = page.locator('li.project', { hasText: 'Wholesale Banking Ecosystem Analytics API' });
+  const card = page.locator('li.project', { hasText: 'Branch Performance Analytics Microservices' });
   return expectTrue((await card.locator('a').count()) === 0 && (await card.getByText('Enterprise Internal').isVisible()), 'ada link atau label salah');
 });
 add('F06', 'Proyek', 'Link proyek', 'Semua https, tab baru, rel noreferrer; "Live demo" bukan GitHub; tanpa link profil GitHub', async ({ page }) => {
@@ -405,7 +406,17 @@ const manual = (id, area, scenario, expected, note, status = 'Manual') => add(id
 manual('M01', 'Manual', 'Buka di iPhone 17 Pro Max (Safari) asli', 'Tampilan & interaksi sama dengan matriks Mobile', 'Dicek pemilik di perangkat sendiri');
 manual('M02', 'Manual', 'Kirim formulir dari ponsel', 'Aplikasi WhatsApp terbuka dengan pesan terisi', 'Butuh aplikasi WhatsApp di perangkat asli');
 manual('M03', 'Manual', 'Bagikan link gahasapurba.com di WhatsApp/LinkedIn', 'Pratinjau menampilkan og-image, judul, dan deskripsi', 'Cache pratinjau WhatsApp/LinkedIn hanya bisa dicek di aplikasinya');
-manual('M04', 'Manual', 'Skor Lighthouse', 'Semua kategori ≥ 95', 'Tertunda: `npx -y lighthouse` ditolak pengaman otomatis; diganti L01 + K01/K02', 'Tertunda');
+add('M04', 'Performa', 'Skor Lighthouse (ponsel, throttling bawaan Lighthouse)', 'Performance ≥ 90, Accessibility/Best Practices/SEO ≥ 95', async ({ m }) => {
+  if (m.key !== 'mobile-light') return NA('dijalankan sekali di Mobile Light');
+  const out = `${OUT}lighthouse.json`;
+  const r = spawnSync(fileURLToPath(new URL('../node_modules/.bin/lighthouse', import.meta.url)),
+    [BASE, '--quiet', '--chrome-flags=--headless=new', '--output=json', `--output-path=${out}`],
+    { env: { ...process.env, CHROME_PATH: chromium.executablePath() }, timeout: 180000 });
+  if (r.status !== 0) return FAIL(`lighthouse keluar ${r.status}: ${String(r.stderr).slice(0, 160)}`);
+  const s = Object.fromEntries(Object.values(JSON.parse(readFileSync(out, 'utf8')).categories).map((c) => [c.id, Math.round(c.score * 100)]));
+  const note = `Performance ${s.performance}, Accessibility ${s.accessibility}, Best Practices ${s['best-practices']}, SEO ${s.seo}`;
+  return expectTrue(s.performance >= 90 && s.accessibility >= 95 && s['best-practices'] >= 95 && s.seo >= 95, note, note);
+}, { solo: true });
 
 // ---------- Runner ----------
 async function projectStats(page) {

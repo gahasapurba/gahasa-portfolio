@@ -6,7 +6,7 @@
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Official personal portfolio website for **Gahasa Timothius B.P. Purba**, Software Engineer Assistant Manager of IT Wholesale Banking Development at **PT Bank Mandiri (Persero) Tbk** and Cum Laude Software Engineering graduate from **Institut Teknologi Del**.
+Official personal portfolio website for **Gahasa Timothius B.P. Purba**, Software Engineer Assistant Manager of IT AI & Automation Development at **PT Bank Mandiri (Persero) Tbk** and Cum Laude Software Engineering graduate from **Institut Teknologi Del**.
 
 Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gahasa-purba-portfolio.netlify.app](https://gahasa-purba-portfolio.netlify.app))*
 
@@ -16,7 +16,7 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 
 - **Obsidian & Gold, Dark and Light**: Minimal typographic layout with gold accents; the theme follows the OS until the visitor picks one, with no flash on load.
 - **Comprehensive Career & Leadership Timeline**:
-  - **Work Experience**: Bank Mandiri (IT Wholesale Banking), PT. Infosys Solusi Terpadu (BSI Mobile Banking), PT. Investree Radhika Jaya (Fintech Marketplace - Top 3 Best Apprentice).
+  - **Work Experience**: Bank Mandiri (IT AI & Automation, Wholesale Banking, Enterprise Services, Onboarding & Services, IT ODP), PT. Infosys Solusi Terpadu (BYOND by BSI), PT. Investree Radhika Jaya (Fintech Marketplace - Top 3 Best Apprentice).
   - **Organizational Milestones**: Chairman of KPU Del (pioneered the Unique Voting Code/UVC system), Deputy Head of KOMINFO BEM IT Del, GDSC Core Team, and Pimpro Creative Media CNT IT APD.
 - **Project Showcase**: Organization portals used across Bank Mandiri (CNT IT APD, Bapekkris), banking backend work described at impact level, and earlier full-stack projects, filterable by category.
 - **Direct Engagement Channels**: Instant WhatsApp direct chat redirection, integrated CV/resume download, Linktree hub, and social channels.
@@ -100,6 +100,7 @@ gahasa-portfolio/
    npm run lint
    npm test
    npm run build        # strict typecheck + production build
+   npm run cv           # regenerate public/resume.pdf from src/data
    ```
 
 5. **UI smoke tests (optional):**

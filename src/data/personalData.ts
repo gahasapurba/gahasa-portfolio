@@ -3,7 +3,7 @@ import type { PersonalData } from "../types";
 export const PERSONAL_DATA: PersonalData = {
   fullName: "Gahasa Timothius B.P. Purba",
   shortName: "Gahasa Purba",
-  headline: "Software Engineer Assistant Manager of IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk",
+  headline: "Software Engineer Assistant Manager of IT AI & Automation Development at PT Bank Mandiri (Persero) Tbk",
   location: "Jakarta, Indonesia",
   subLocation: "Lebak, Banten & Jakarta Metropolitan",
   email: "gahasapurba@gahasapurba.com",
@@ -19,11 +19,11 @@ export const PERSONAL_DATA: PersonalData = {
   twitter: "@gahasa_purba",
   status: "Available for High-Impact Enterprise Projects & Tech Collaborations",
   avatar: "/images/gahasa-avatar.webp",
-  about: "Software Engineer with deep expertise in enterprise wholesale banking architectures, mission-critical financial systems, and modern fullstack applications. Graduated Cum Laude in Software Engineering Technology from Institut Teknologi Del. Currently driving core digital solutions at PT Bank Mandiri (Persero) Tbk across IT Wholesale Banking Development, enterprise integrations, and corporate digital initiatives.",
+  about: "Software Engineer with deep expertise in enterprise wholesale banking architectures, mission-critical financial systems, and modern fullstack applications. Graduated Cum Laude in Software Engineering Technology from Institut Teknologi Del. Currently building AI and automation solutions in IT AI & Automation Development at PT Bank Mandiri (Persero) Tbk, after delivering digital onboarding, enterprise services, and wholesale banking applications there.",
   summaryNote: "Specialized in translating mission-critical banking business logic into high-performance, resilient, and elegant digital products.",
   
   stats: [
-    { label: "Role & Level", value: "Asst. Manager", highlight: "IT Wholesale Banking" },
+    { label: "Role & Level", value: "Asst. Manager", highlight: "IT AI & Automation" },
     { label: "Award", value: "Most Outstanding", highlight: "IT Del Batch 2021" },
     { label: "Graduation", value: "3.57 / 4.00", highlight: "Cum Laude IT Del" },
     { label: "Stack Reach", value: "Full Lifecycle", highlight: "Spring Boot, Laravel, React" }
@@ -31,24 +31,102 @@ export const PERSONAL_DATA: PersonalData = {
 
   workExperiences: [
     {
-      period: "Jun 2024 – Present",
-      role: "Software Engineer Assistant Manager",
-      department: "IT Wholesale Banking Development (Onboarding & Services)",
+      period: "Nov 2026 – Present",
+      role: "Assistant Manager – Junior Software Engineer",
+      department: "IT AI & Automation Development",
       company: "PT. Bank Mandiri (Persero) Tbk",
-      type: "Full-time Enterprise",
+      type: "Full-time Permanent",
       location: "Jakarta, Indonesia",
-      badge: "Assistant Manager",
+      badge: "Current Role",
       isCurrent: true,
-      description: "Spearheading backend and fullstack software development for Bank Mandiri's Wholesale Banking division. Designing resilient APIs, financial ecosystem modules, and mission-critical corporate tools.",
+      description: "Designing, developing, and deploying AI-driven and automation applications that streamline internal operations in Bank Mandiri's IT Application Delivery group.",
       bullets: [
-        "Designing and delivering backend APIs for wholesale banking ecosystem analytics used by relationship managers.",
-        "Building data services for multi-period corporate portfolio performance reporting.",
-        "Played a key role in designing, developing, and optimizing digital onboarding and service solutions to enhance customer experience across cross-functional teams."
+        "Turning manual business bottlenecks into reliable automated workflows for internal banking operations.",
+        "Integrating AI and automation services with existing enterprise systems through APIs, working with cross-functional teams."
       ],
-      tags: ["Java", "Spring Boot", "Enterprise Microservices", "REST API", "SQL", "Wholesale Banking"]
+      tags: ["AI & Automation", "Python", "API Integration", "Enterprise Banking"]
     },
     {
-      period: "Jun 2023 – Jun 2024",
+      period: "Apr 2026 – Nov 2026",
+      role: "Assistant Manager – Junior Software Engineer",
+      department: "IT Wholesale Banking Development",
+      company: "PT. Bank Mandiri (Persero) Tbk",
+      type: "Full-time Permanent",
+      location: "Jakarta, Indonesia",
+      badge: "Wholesale Banking",
+      isCurrent: false,
+      description: "Built frontend features and backend services for internal Wholesale Banking applications used by Relationship Managers and management.",
+      bullets: [
+        "Developed Angular and TypeScript features for an internal Relationship Manager tool: dynamic forms, validated file uploads (size and format) with multipart requests for banners and document attachments, and CRUD tables with filters and modal workflows.",
+        "Designed reusable base components, services, and typed request models, and refactored shared utilities to keep the codebase modular.",
+        "Built Java 21 and Spring Boot 3 microservices for a branch performance dashboard: ecosystem and value chain, agent banking activity, transaction trends, and payroll product metrics, with query optimization on Oracle."
+      ],
+      tags: ["Angular", "TypeScript", "Java 21", "Spring Boot 3", "Oracle", "REST API"]
+    },
+    {
+      period: "Feb 2026 – Apr 2026",
+      role: "Assistant Manager – Junior Software Engineer",
+      department: "IT Enterprise Services Development",
+      company: "PT. Bank Mandiri (Persero) Tbk",
+      type: "Full-time Permanent",
+      location: "Jakarta, Indonesia",
+      badge: "Enterprise Services",
+      isCurrent: false,
+      description: "Developed and maintained enterprise applications and backend services, supporting system integration with cross-functional teams.",
+      bullets: [
+        "Maintained enterprise-level banking applications and helped improve their operational efficiency."
+      ],
+      tags: ["Java", "Spring Boot", "System Integration", "Enterprise Applications"]
+    },
+    {
+      period: "Dec 2024 – Feb 2026",
+      role: "Assistant Manager – Junior Software Engineer",
+      department: "Onboarding & Services Development",
+      company: "PT. Bank Mandiri (Persero) Tbk",
+      type: "Full-time Permanent",
+      location: "Jakarta, Indonesia",
+      badge: "Permanent since Mar 2025",
+      isCurrent: false,
+      description: "Joined the Onboarding & Services Development department after the IT ODP: on probation from December 2024, then appointed a permanent employee in March 2025 after the final review.",
+      bullets: [
+        "Developed wealth-management features in a sales onboarding platform that lets Relationship Managers and Product Business Officers onboard wealth customers, validate product sales, and check customer portfolios.",
+        "Enhanced the telesales channel for consumer loan acquisition so it can process leads from every Bank Mandiri region, not only the regions it served before."
+      ],
+      tags: ["Java", "Spring Boot", "Digital Onboarding", "Wealth Management"]
+    },
+    {
+      period: "Jun 2024 – Nov 2024",
+      role: "IT Officer Development Program (ODP) Trainee, Batch 281",
+      department: "IT Application Delivery Group",
+      company: "PT. Bank Mandiri (Persero) Tbk",
+      type: "Officer Development Program",
+      location: "Jakarta, Indonesia",
+      badge: "IT ODP",
+      isCurrent: false,
+      description: "Bank Mandiri's officer development program for IT, joined after the My Digital Academy bootcamp.",
+      bullets: [
+        "Completed the Fundamental Banking Program with DigitalX, and BranchX deployments supervising operations in bank branches.",
+        "On-the-job training as a junior software engineer in the Onboarding & Services Development department."
+      ],
+      tags: ["General Banking", "Leadership", "BranchX", "Software Engineering"]
+    },
+    {
+      period: "Dec 2023 – May 2024",
+      role: "My Digital Academy Student (Batch 2)",
+      department: "My Digital Academy Bootcamp",
+      company: "PT. Bank Mandiri (Persero) Tbk",
+      type: "Bootcamp",
+      location: "Jakarta, Indonesia",
+      badge: "Digital Academy",
+      isCurrent: false,
+      description: "Intensive digital talent bootcamp by Bank Mandiri that led to an offer to join the IT ODP.",
+      bullets: [
+        "Built FinGrow, a digital banking app that encourages young people to save, as the team's final project."
+      ],
+      tags: ["Digital Banking", "Java", "Spring Boot", "Teamwork"]
+    },
+    {
+      period: "Jun 2023 – May 2024",
       role: "Back End Developer",
       department: "Financial Services Digital Solution",
       company: "PT. Infosys Solusi Terpadu (IST)",
@@ -56,12 +134,12 @@ export const PERSONAL_DATA: PersonalData = {
       location: "Jakarta, Indonesia",
       badge: "Back End Developer",
       isCurrent: false,
-      description: "Delivered digital products and solutions to fulfill the need of rapid digital transformation in the Financial Services Industry.",
+      description: "Solution integrator delivering digital products for the financial services industry.",
       bullets: [
-        "Collaborated with the agile engineering team in building the BSI (Bank Syariah Indonesia) Mobile Banking application using the Sprint methodology.",
-        "Implemented backend microservices using the Java Spring Boot framework with robust API integrations, high-resilience transactional flows, and strict security compliance."
+        "Built backend services for BYOND, the Bank Syariah Indonesia (BSI) super app, with Java Spring Boot and API integrations in Agile sprints.",
+        "Worked on the HiBank mobile banking project (Jun – Aug 2023)."
       ],
-      tags: ["Java", "Spring Boot", "BSI Mobile Banking", "RESTful API", "Agile / Scrum", "Microservices"]
+      tags: ["Java", "Spring Boot", "BYOND by BSI", "REST API", "Agile / Scrum"]
     },
     {
       period: "Aug 2022 – Dec 2022",
@@ -83,18 +161,18 @@ export const PERSONAL_DATA: PersonalData = {
 
   organizationalExperiences: [
     {
-      period: "2024 – Present",
-      role: "Pimpro Creative Media",
+      period: "Oct 2026 – Present",
+      role: "Head of Creative Media Division",
       organization: "Culture Network Team (CNT) — Group IT APD",
       institution: "PT Bank Mandiri (Persero) Tbk",
       location: "Jakarta, Indonesia",
-      badge: "Corporate Leadership Lead",
-      description: "Leading creative technology, digital event architecture, and corporate branding kit for Group IT Application Delivery (IT APD).",
+      badge: "Division Head",
+      description: "Leading the Creative Media Division of the Culture Network Team for Group IT Application Delivery (IT APD): event documentation, graphic design, and the team's web platforms.",
       bullets: [
         "Built and maintain the CNT IT APD official portal: events with QR check-in and e-certificates, committee registrations, AKHLAK kudos, aspirations, and role-based admin access.",
         "Built an event attendance and lucky-draw web platform for an internal appreciation dinner, with one-registration-per-device and on-site location checks.",
         "Built an interactive presentation deck and organization portal for the team's leadership.",
-        "Spearheaded multimedia workflows and digital communications across internal group officers."
+        "Documenting every CNT event and producing graphic design for social media, promotions, event decoration, and IT APD activities."
       ],
       tags: ["React", "TypeScript", "Supabase", "Next.js", "Web Audio API", "Corporate Branding"]
     },
@@ -216,20 +294,20 @@ export const PERSONAL_DATA: PersonalData = {
       }
     },
     {
-      id: "ces-wholesale",
-      title: "Wholesale Banking Ecosystem Analytics API",
-      subtitle: "Corporate Portfolio Analytics for Relationship Managers",
+      id: "branch-performance",
+      title: "Branch Performance Analytics Microservices",
+      subtitle: "Executive Dashboards for Bank Mandiri's Branch Network",
       category: "Fintech & Enterprise",
       featured: true,
       metrics: "Bank Mandiri • Internal System",
       image: null,
-      description: "Backend services at Bank Mandiri that give relationship managers a consolidated view of corporate customer performance across banking products.",
+      description: "Backend microservices for an internal dashboard that monitors branch performance across Bank Mandiri's network and powers executive-level reporting.",
       highlights: [
-        "Consistent API contracts shared across services and consuming dashboards.",
-        "Period-over-period performance comparisons for portfolio monitoring.",
-        "Backward-compatible changes so existing dashboards keep working during rollout."
+        "Analytical features for ecosystem and value chain, agent banking activity, transaction trends, and payroll product metrics.",
+        "Query optimization and data processing on Oracle to keep executive dashboards responsive.",
+        "Clean architecture and consistent API design across services."
       ],
-      tech: ["Java", "Spring Boot", "SQL", "REST API"],
+      tech: ["Java 21", "Spring Boot 3", "Microservices", "Oracle", "REST API"],
       links: {
         demo: null,
         github: null,
@@ -511,7 +589,7 @@ export const PERSONAL_DATA: PersonalData = {
 
   skills: {
     backend: [
-      "Java (Spring Boot)",
+      "Java (Spring Boot 3)",
       "PHP (Laravel)",
       "Node.js / Express",
       "Microservices Architecture",
@@ -521,6 +599,7 @@ export const PERSONAL_DATA: PersonalData = {
     ],
     frontend: [
       "React / Next.js",
+      "Angular",
       "TypeScript",
       "TanStack Query",
       "Vue.js",
@@ -530,12 +609,13 @@ export const PERSONAL_DATA: PersonalData = {
     ],
     architecture: [
       "Wholesale Banking & Financial Tech",
+      "AI & Automation for Banking Operations",
       "System Security & Device Fingerprinting",
       "Geofencing & Location Verification",
       "Application Security (RLS, CSP, Encrypted Backups)",
       "Automated Testing (Vitest, Playwright, axe-core)",
       "Accessibility (WCAG 2.1 AA)",
-      "CI/CD & Cloud Deployments (GitHub Actions, Netlify, Docker, Git)"
+      "CI/CD & Cloud Deployments (GitHub Actions, Jenkins, OpenShift, Netlify, Docker, Git)"
     ]
   },
 
@@ -561,7 +641,7 @@ export const PERSONAL_DATA: PersonalData = {
       details: "Top percentile graduate with specialization in Software Engineering, relational database systems, enterprise programming, and leadership in student government (BEM IT Del)."
     },
     {
-      institution: "SMA Swasta Budi Mulia Pematangsiantar",
+      institution: "SMA RK Budi Mulia Pematangsiantar",
       degree: "High School Diploma (Science & Mathematics)",
       honor: "Alumnus 2019",
       period: "2016 – 2019",

@@ -10,7 +10,7 @@ export default function HeroSection() {
         Engineering <em>reliable</em> banking systems <span className="dim">and the web tools teams actually use.</span>
       </h1>
       <p className="hero-lead">
-        I'm {PERSONAL_DATA.fullName}, Assistant Manager in IT Wholesale Banking Development at PT Bank Mandiri (Persero) Tbk
+        I'm {PERSONAL_DATA.fullName}, Assistant Manager in IT AI & Automation Development at PT Bank Mandiri (Persero) Tbk
         and a Cum Laude Software Engineering graduate of Institut Teknologi Del, based in {PERSONAL_DATA.location}.
       </p>
       <div className="actions">
