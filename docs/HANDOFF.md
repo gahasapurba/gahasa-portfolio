@@ -68,8 +68,16 @@ Konsep dipilih pemilik: **D Gabungan (A + C)** — mockup di `docs/design/fase3/
 - Gambar: `cntitapd.jpg` (screenshot prod, nama rekan dipotong), `quickdrop.jpg` (mockup data contoh). Gahasa Finance sengaja tanpa screenshot (data keuangan pemilik). Demo QuickDrop/Finance tetap tidak ditautkan.
 - Bullet & tag peran CNT diperbarui; skill ditambah TypeScript, TanStack Query, Supabase, keamanan aplikasi, pengujian otomatis, aksesibilitas, GitHub Actions.
 
-## 4e. Fase 4 — Fitur & SEO (berikutnya)
-og:image + canonical + sitemap/robots + JSON-LD Person; gambar WebP + ukuran responsif; CV ringan (menunggu CV baru pemilik); halaman studi kasus untuk 2–3 proyek unggulan; Lighthouse ≥ 95.
+## 4e. Fase 4 — Fitur & SEO (sebagian selesai 4 Des 2026)
+Selesai:
+- SEO: canonical, Open Graph (`og:type=profile`, `public/og-image.png` 1200×630), Twitter card, JSON-LD Person di `index.html`, `public/robots.txt`, `public/sitemap.xml`. Diuji di `src/__tests__/seo.test.ts`.
+- Gambar WebP (lebar maks 960): total gambar turun dari ~6,3 MB ke ~290 KB. Favicon 48 px dan apple-touch-icon 180 px. Skrip: `scripts/optimize-images.mjs` (konversi via Chromium Playwright), `scripts/og-image.mjs` (buat ulang og-image bila judul berubah).
+- Fallback SPA `/* → /index.html 200` dihapus (situs satu halaman) diganti `public/404.html` dengan status 404 asli.
+
+Belum:
+- CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
+- Halaman studi kasus 2–3 proyek unggulan; font self-host; Lighthouse ≥ 95.
+- Badge "MIT License" di README menautkan file LICENSE yang tidak ada (tanya pemilik).
 
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).

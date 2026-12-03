@@ -18,7 +18,7 @@ export const PERSONAL_DATA: PersonalData = {
   oldPortfolio: "https://gahasapurba.github.io",
   twitter: "@gahasa_purba",
   status: "Available for High-Impact Enterprise Projects & Tech Collaborations",
-  avatar: "/images/gahasa-avatar.png",
+  avatar: "/images/gahasa-avatar.webp",
   about: "Software Engineer with deep expertise in enterprise wholesale banking architectures, mission-critical financial systems, and modern fullstack applications. Graduated Cum Laude in Software Engineering Technology from Institut Teknologi Del. Currently driving core digital solutions at PT Bank Mandiri (Persero) Tbk across IT Wholesale Banking Development, enterprise integrations, and corporate digital initiatives.",
   summaryNote: "Specialized in translating mission-critical banking business logic into high-performance, resilient, and elegant digital products.",
   
@@ -150,7 +150,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Enterprise System",
       featured: true,
       metrics: "Live Production • WCAG 2.1 AA",
-      image: "/images/projects/cntitapd.jpg",
+      image: "/images/projects/cntitapd.webp",
       description: "Official portal of the Culture Network Team (CNT), Group IT Application Delivery, Bank Mandiri: programs and events, committee registrations, multi-period organization charts, a gallery, the brand kit, AKHLAK kudos, and employee aspirations.",
       highlights: [
         "Supabase Auth with super admin and division admin roles; Row Level Security on every table and validated RPCs for public submissions, so registrant data (employee ID, email, WhatsApp, attachments) is readable only by authorized admins.",
@@ -173,7 +173,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Enterprise System",
       featured: true,
       metrics: "Live Production • Installable PWA",
-      image: "/images/projects/bapekkris.jpg",
+      image: "/images/projects/bapekkris.webp",
       description: "Official website of Bapekkris (Badan Pembinaan Kerohanian Kristen) Bank Mandiri: services and events, registrations, daily devotionals, a Bible reader, a catalogue of 1,000+ hymns, a prayer wall, a gallery, and a live worship-projection console.",
       highlights: [
         "Registration forms with quota, unique-field, and WIB deadline checks enforced atomically in the database; QR check-in at the venue, and status tracking that returns only the status, never the submitted personal data.",
@@ -285,7 +285,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Tool & Utility",
       featured: true,
       metrics: "v2.0 • Owner-Only Access",
-      image: "/images/projects/quickdrop.jpg",
+      image: "/images/projects/quickdrop.webp",
       description: "Personal web app for sending text, images, and files between phone and laptop instantly, even on different networks, built as a replacement for AirDrop where office device policies block it.",
       highlights: [
         "Realtime delivery with Supabase Realtime and catch-up after going offline; paste or drag-and-drop anything, and copy images straight to the clipboard.",
@@ -308,7 +308,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Fullstack Web",
       featured: true,
       metrics: "National Impact • Toba Lake Culture",
-      image: "/images/projects/meatnauli.png",
+      image: "/images/projects/meatnauli.webp",
       description: "Tourism website for a tourist village called Meat in Toba, North Sumatra. Features tourist information, blogs, Q&A forums, and an artisan marketplace.",
       highlights: [
         "Built using Laravel with Laravel Socialite, Laravel Excel, and PDF Export.",
@@ -330,7 +330,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Fullstack Web",
       featured: true,
       metrics: "Interactive Classes • Mentor Q&A",
-      image: "/images/projects/nusabelajar.png",
+      image: "/images/projects/nusabelajar.webp",
       description: "An online learning platform that provides interactive classes, technical articles, and direct mentor discussion forums.",
       highlights: [
         "Integrated Midtrans payment gateway for automated class enrollment checkouts.",
@@ -352,7 +352,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Fullstack Web",
       featured: false,
       metrics: "Payment Gateway • Admin Panel",
-      image: "/images/projects/store.png",
+      image: "/images/projects/store.webp",
       description: "Marketplace application built using Laravel and Vue.js featuring complete transaction lifecycle, payment gateway integration, and administrative controls.",
       highlights: [
         "Seamless buyer-seller transaction flows backed by secure payment gateway.",
@@ -374,7 +374,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Enterprise System",
       featured: false,
       metrics: "Campus Operations • Approval Flow",
-      image: "/images/projects/sipdel.png",
+      image: "/images/projects/sipdel.webp",
       description: "Information system engineered for managing submissions, receipts, and payments of campus commodities at the Del Institute of Technology.",
       highlights: [
         "Automated PDF invoice generation and audit receipt printing via Laravel DOM PDF.",
@@ -396,7 +396,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Fullstack Web",
       featured: false,
       metrics: "Realtime Statistics • QnA Forum",
-      image: "/images/projects/kawanpeduli.png",
+      image: "/images/projects/kawanpeduli.webp",
       description: "Public health information hub presenting realtime COVID-19 statistics in Indonesia alongside community blogs and moderation forums.",
       highlights: [
         "Integrated KawalCorona API for live case counts, recoveries, and active medical alerts.",
@@ -418,7 +418,7 @@ export const PERSONAL_DATA: PersonalData = {
       category: "Tool & Utility",
       featured: false,
       metrics: "COPRAS Algorithm • Multi-Criteria",
-      image: "/images/projects/spkjenispupuk.png",
+      image: "/images/projects/spkjenispupuk.webp",
       description: "Decision Support System to determine optimal artificial fertilizer types for rice crops using the Complex Proportional Assessment (COPRAS) mathematical algorithm.",
       highlights: [
         "Rigorous multi-attribute decision-making calculations implemented in PHP.",
