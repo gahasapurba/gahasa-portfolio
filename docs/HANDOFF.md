@@ -79,10 +79,11 @@ Selesai:
 
 - `vite preview` mengirim CSP yang sama dengan `netlify.toml` (dibaca di `vite.config.ts`), dan `build.assetsInlineLimit: 0`. Alasannya: 79cda63 sempat menyisipkan subset font <4 KB sebagai `data:` yang diblokir CSP di prod, dan uji lokal tidak menangkapnya karena preview belum ber-CSP.
 
+- Studi kasus (Problem / Approach / Outcome) di kartu CNT, Bapekkris, Gahasa Finance, QuickDrop sebagai `<details>` (field opsional `caseStudy` di `Project`). Data dampak dari pemilik 4 Des: Bapekkris/CNT bisa dipakai ratusan orang per hari menggantikan Excel + Microsoft Forms; QuickDrop karena susah pindah data laptop↔HP; Finance untuk mengelola keuangan dan pengeluaran. Jangan menambah angka dampak lain tanpa konfirmasi pemilik.
+- Badge MIT License di README dihapus (keputusan pemilik 4 Des; tidak ada LICENSE, kode tidak dilisensikan untuk dipakai ulang).
+
 Belum:
 - CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
-- Halaman studi kasus 2–3 proyek unggulan (butuh data dampak dari pemilik).
-- Badge "MIT License" di README menautkan file LICENSE yang tidak ada (tanya pemilik).
 
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).

@@ -5,7 +5,6 @@
 [![CI](https://github.com/gahasapurba/gahasa-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/gahasapurba/gahasa-portfolio/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 Official personal portfolio website for **Gahasa Timothius B.P. Purba**, Software Engineer Assistant Manager of IT Wholesale Banking Development at **PT Bank Mandiri (Persero) Tbk** and Cum Laude Software Engineering graduate from **Institut Teknologi Del**.
 

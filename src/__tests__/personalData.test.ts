@@ -86,4 +86,15 @@ describe('kontak', () => {
   it('CV ada di public/', () => {
     expect(existsSync(join(PUBLIC_DIR, PERSONAL_DATA.resumeUrl))).toBe(true);
   });
+
+  it("case studies are complete and only on featured projects", () => {
+    const withCase = PERSONAL_DATA.projects.filter((p) => p.caseStudy);
+    expect(withCase.map((p) => p.id).sort()).toEqual(["bapekkris-web", "cnt-it-apd-web", "gahasa-finance", "quick-drop"]);
+    for (const p of withCase) {
+      expect(p.featured, p.id).toBe(true);
+      expect(p.caseStudy!.problem.length, p.id).toBeGreaterThan(40);
+      expect(p.caseStudy!.approach.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(p.caseStudy!.outcome.length, p.id).toBeGreaterThanOrEqual(2);
+    }
+  });
 });

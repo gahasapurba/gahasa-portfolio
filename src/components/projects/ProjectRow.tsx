@@ -37,6 +37,29 @@ export default function ProjectRow({ project: p }: { project: Project }) {
             <li key={h}>{h}</li>
           ))}
         </ul>
+        {p.caseStudy && (
+          <details className="case-study">
+            <summary>
+              Case study<span className="sr-only">: {p.title}</span>
+            </summary>
+            <div className="case-study-body">
+              <h4>Problem</h4>
+              <p>{p.caseStudy.problem}</p>
+              <h4>Approach</h4>
+              <ul className="project-points">
+                {p.caseStudy.approach.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+              <h4>Outcome</h4>
+              <ul className="project-points">
+                {p.caseStudy.outcome.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        )}
         <div className="project-foot">
           <span>{p.tech.join(' · ')}</span>
           {href ? (

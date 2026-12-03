@@ -51,6 +51,12 @@ export interface Project {
   description: string;
   highlights: string[];
   tech: string[];
+  /** Studi kasus singkat; hanya untuk proyek yang datanya dikonfirmasi pemilik. */
+  caseStudy?: {
+    problem: string;
+    approach: string[];
+    outcome: string[];
+  };
   links: {
     demo: string | null;
     github: string | null;

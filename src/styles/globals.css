@@ -581,6 +581,73 @@ button {
   color: var(--gold);
 }
 
+.case-study {
+  margin-top: 12px;
+}
+
+.case-study summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--gold);
+  font: 700 14px/1.4 var(--font-sans);
+  border-radius: 6px;
+}
+
+.case-study summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-study summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 600 13px/1 var(--font-mono);
+}
+
+.case-study[open] summary::before {
+  content: '−';
+}
+
+.case-study summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-study summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.case-study-body {
+  margin-top: 10px;
+  padding: 4px 0 4px 16px;
+  border-left: 2px solid var(--gold);
+}
+
+.case-study-body h4 {
+  margin-top: 12px;
+  font: 500 11.5px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.case-study-body h4:first-child {
+  margin-top: 0;
+}
+
+.case-study-body p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
 .project-foot {
   display: flex;
   justify-content: space-between;

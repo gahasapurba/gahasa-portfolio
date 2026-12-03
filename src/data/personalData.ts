@@ -159,6 +159,19 @@ export const PERSONAL_DATA: PersonalData = {
         "Encrypted daily backups through GitHub Actions, a strict Content Security Policy, and an 87-scenario master checklist run in 4 matrices (web/mobile × light/dark)."
       ],
       tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, RPC, Storage)", "Netlify Edge Functions", "Vitest", "Puppeteer + axe-core"],
+      caseStudy: {
+        problem: "Committee registrations, event attendance, and recognition for Group IT Application Delivery ran on Excel sheets and Microsoft Forms, so data lived in separate files that admins had to compile and check by hand.",
+        approach: [
+          "One portal for events, registrations, kudos, and aspirations, with super admin and division admin roles.",
+          "Rules such as quotas, unique fields, and deadlines enforced in the database, not in each form.",
+          "Row Level Security so personal data is visible only to the admins who need it."
+        ],
+        outcome: [
+          "Built to serve hundreds of employees a day in place of the Excel and Microsoft Forms workflow.",
+          "Registrations, QR check-in, and reports live in one place instead of scattered files.",
+          "Tested against an 87-scenario master checklist in 4 matrices (web/mobile × light/dark)."
+        ]
+      },
       links: {
         demo: "https://cntitapd.netlify.app",
         github: "https://github.com/gahasapurba/cntitapd-web",
@@ -182,6 +195,19 @@ export const PERSONAL_DATA: PersonalData = {
         "Role-based admin portal on Supabase Auth and Row Level Security, encrypted daily backups with automatic storage reconciliation, and a 187-case master checklist passed in 4 matrices."
       ],
       tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, Realtime, Storage)", "PWA (Workbox)", "Netlify Edge Functions", "Vitest", "Playwright"],
+      caseStudy: {
+        problem: "Service registrations, attendance, and announcements for Bapekkris Bank Mandiri ran on Excel sheets and Microsoft Forms, so each event meant new forms and manual recaps.",
+        approach: [
+          "Reusable registration forms with quota, unique-field, and WIB deadline checks enforced atomically in the database.",
+          "QR check-in at the venue and a status tracker that never exposes submitted personal data.",
+          "Worship tools in the same site: devotionals, a Bible reader, a hymn catalogue, and a live projection console."
+        ],
+        outcome: [
+          "Built to serve hundreds of employees a day in place of the Excel and Microsoft Forms workflow.",
+          "Admins manage events and registrants from one role-based portal with encrypted daily backups.",
+          "Tested against a 187-case master checklist in 4 matrices (web/mobile × light/dark)."
+        ]
+      },
       links: {
         demo: "https://bapekkris-mandiri.netlify.app",
         github: "https://github.com/gahasapurba/bapekkris-web",
@@ -271,6 +297,19 @@ export const PERSONAL_DATA: PersonalData = {
         "Tested with Vitest, RLS tests on PGlite, Puppeteer flows against a mock Supabase with synthetic data, axe-core, and a 101-case master checklist in 4 matrices."
       ],
       tech: ["React 19", "TypeScript", "React Router", "TanStack Query", "Recharts", "Supabase (Auth, RLS, RPC)", "PWA", "Vitest"],
+      caseStudy: {
+        problem: "I wanted one place to manage my money and keep daily spending, monthly budgets, and savings under control.",
+        approach: [
+          "An AI Chat parser that turns a free-form note into several transactions, reviewed before saving.",
+          "Allocation rules that split income into budgets and savings automatically, with alerts and recurring expenses.",
+          "Owner-only access, a privacy PIN that hides amounts, and no offline caching of financial data."
+        ],
+        outcome: [
+          "Daily expenses can be logged from one note instead of a form per item.",
+          "Budgets, spending, and assets are visible together on phone and laptop.",
+          "Tested against a 101-case master checklist in 4 matrices (web/mobile × light/dark)."
+        ]
+      },
       links: {
         demo: null,
         github: "https://github.com/gahasapurba/gahasa-financial-dashboard",
@@ -294,6 +333,19 @@ export const PERSONAL_DATA: PersonalData = {
         "Encrypted daily backups of database and storage, and a 69-case master checklist automated with Playwright and axe-core in 4 matrices."
       ],
       tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, Realtime, Storage)", "Vitest", "Playwright"],
+      caseStudy: {
+        problem: "Moving text, screenshots, and files between my laptop and phone was a hassle, especially across different networks or where AirDrop is not available.",
+        approach: [
+          "Realtime delivery with Supabase Realtime, plus catch-up for anything sent while a device was offline.",
+          "Resumable uploads in 6 MB chunks, so large files continue after a page reload.",
+          "Owner-only access with files in a private bucket served through short-lived signed URLs."
+        ],
+        outcome: [
+          "Paste or drop on one device and it appears on the other in real time.",
+          "Works across networks and on office devices where AirDrop is blocked.",
+          "Tested against a 69-case master checklist automated with Playwright and axe-core in 4 matrices."
+        ]
+      },
       links: {
         demo: null,
         github: "https://github.com/gahasapurba/quick-drop-tools",

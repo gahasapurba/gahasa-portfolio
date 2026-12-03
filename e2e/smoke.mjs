@@ -69,6 +69,13 @@ for (const m of matrices) {
   const profileOnly = await page.evaluate(() => [...document.querySelectorAll('#projects a[href]')].filter((a) => a.getAttribute('href') === 'https://github.com/gahasapurba').length);
   check(profileOnly === 0, `${p} kartu proyek tidak menautkan profil GitHub sebagai repo`);
 
+  // Studi kasus bisa dibuka dan ditutup
+  const cs = page.locator('#projects details.case-study').first();
+  await cs.locator('summary').click();
+  check(await cs.getByRole('heading', { name: 'Outcome' }).isVisible(), `${p} studi kasus terbuka`);
+  await cs.locator('summary').click();
+  check(!(await cs.getByRole('heading', { name: 'Outcome' }).isVisible()), `${p} studi kasus tertutup lagi`);
+
   // Filter proyek
   await page.getByRole('tab', { name: 'Tool & Utility', exact: true }).click();
   check(await page.getByText(/QuickDrop/).first().isVisible(), `${p} filter proyek berfungsi`);
