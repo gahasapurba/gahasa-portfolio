@@ -2,10 +2,10 @@
 
 Status perombakan agar bisa dilanjutkan dari perangkat atau sesi AI lain. Tidak berisi rahasia.
 
-Terakhir diperbarui: 28 November 2026 (Fase 0–3 selesai; berikutnya Fase 4 fitur & SEO). Tidak ada tenggat.
+Terakhir diperbarui: 4 Desember 2026 — **Fase 0–6 selesai, rilis v2.0.0.** Perubahan berikutnya cukup mengikuti siklus kerja di `.agent/rules/standar-kerja.md`.
 
 ## 1. Tentang project
-- Portfolio pribadi, React 19 + Vite 7, JSX, tanpa backend. Data semua isi di `src/data/personalData.js`.
+- Portfolio pribadi, React 19 + Vite 7 + TypeScript strict, tanpa backend. Semua isi di `src/data/personalData.ts` (sertifikasi & bahasa untuk CV di `cvData.ts`).
 - Produksi https://gahasapurba.com, repo publik `gahasapurba/gahasa-portfolio` (`main`), Netlify auto-deploy.
 - Audiens: perekrut dan rekan profesional; bahasa situs: Inggris.
 
@@ -68,26 +68,25 @@ Konsep dipilih pemilik: **D Gabungan (A + C)** — mockup di `docs/design/fase3/
 - Gambar: `cntitapd.jpg` (screenshot prod, nama rekan dipotong), `quickdrop.jpg` (mockup data contoh). Gahasa Finance sengaja tanpa screenshot (data keuangan pemilik). Demo QuickDrop/Finance tetap tidak ditautkan.
 - Bullet & tag peran CNT diperbarui; skill ditambah TypeScript, TanStack Query, Supabase, keamanan aplikasi, pengujian otomatis, aksesibilitas, GitHub Actions.
 
-## 4e. Fase 4 — Fitur & SEO (sebagian selesai 4 Des 2026)
+## 4e. Fase 4 — Fitur & SEO ✅ selesai (4 Des 2026)
 Selesai:
 - SEO: canonical, Open Graph (`og:type=profile`, `public/og-image.png` 1200×630), Twitter card, JSON-LD Person di `index.html`, `public/robots.txt`, `public/sitemap.xml`. Diuji di `src/__tests__/seo.test.ts`.
 - Gambar WebP (lebar maks 960): total gambar turun dari ~6,3 MB ke ~290 KB. Favicon 48 px dan apple-touch-icon 180 px. Skrip: `scripts/optimize-images.mjs` (konversi via Chromium Playwright), `scripts/og-image.mjs` (buat ulang og-image bila judul berubah).
 - Fallback SPA `/* → /index.html 200` dihapus (situs satu halaman) diganti `public/404.html` dengan status 404 asli.
 
 - Font di-host sendiri (`@fontsource-variable/plus-jakarta-sans`, `@fontsource/jetbrains-mono` latin 400/500); CSP tidak lagi mengizinkan Google Fonts; tanpa request pihak ketiga.
-- `e2e/perf.mjs`: ukur LCP/CLS/transfer di ponsel (CPU 4x, 4G lambat). 4 Des: lokal LCP ~1,06 s, CLS 0,034, 169 KB (sebelumnya prod ~2,05 s karena Google Fonts). Lighthouse CLI belum dijalankan (`npx -y lighthouse` ditolak pengaman otomatis; perlu izin pemilik atau pasang sebagai devDependency).
+- `e2e/perf.mjs`: ukur LCP/CLS/transfer di ponsel (CPU 4x, 4G lambat). 4 Des: lokal LCP ~1,06 s, CLS 0,034, 169 KB (sebelumnya prod ~2,05 s karena Google Fonts). Lighthouse kini devDependency dan dijalankan di M04 (lihat 4g).
 
 - `vite preview` mengirim CSP yang sama dengan `netlify.toml` (dibaca di `vite.config.ts`), dan `build.assetsInlineLimit: 0`. Alasannya: 79cda63 sempat menyisipkan subset font <4 KB sebagai `data:` yang diblokir CSP di prod, dan uji lokal tidak menangkapnya karena preview belum ber-CSP.
 
 - Studi kasus (Problem / Approach / Outcome) di kartu CNT, Bapekkris, Gahasa Finance, QuickDrop sebagai `<details>` (field opsional `caseStudy` di `Project`). Data dampak dari pemilik 4 Des: Bapekkris/CNT bisa dipakai ratusan orang per hari menggantikan Excel + Microsoft Forms; QuickDrop karena susah pindah data laptop↔HP; Finance untuk mengelola keuangan dan pengeluaran. Jangan menambah angka dampak lain tanpa konfirmasi pemilik.
 - Badge MIT License di README dihapus (keputusan pemilik 4 Des; tidak ada LICENSE, kode tidak dilisensikan untuk dipakai ulang).
 
-Belum:
-- CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
+- CV ringan: selesai di 4g (`npm run cv`, ~400 KB; sebelumnya 7,4 MB).
 
 ## 4f. Fase 5 — Uji master checklist ✅ selesai (4 Des 2026)
 - Runner: `e2e/master-checklist.mjs` (49 skenario × 4 matriks; Web = Chromium 1366×900, Mobile = WebKit 440×956 seperti iPhone 17 Pro Max). Matriks berjalan paralel (~3 menit); L01 performa dijalankan sesudahnya. Hasil: `e2e/out/master-checklist.{json,csv}` + screenshot `mc-*.png`. Situs statis, runner tidak menulis data apa pun.
-- Hasil produksi (c0a1648): 167 LULUS, 0 GAGAL, 13 N/A, 12 Manual (M01–M03), 4 Tertunda (M04 Lighthouse). Google Sheet: https://docs.google.com/spreadsheets/d/1qxPBWLH1S1FlQwEAafdpchI_xhDAO4cIblTQ8sBEjno/edit (tab Ringkasan berisi rumus COUNTIF ke tab Hasil Uji).
+- Hasil produksi (c0a1648): 167 LULUS, 0 GAGAL, 13 N/A, 12 Manual (M01–M03), 4 Tertunda (M04 Lighthouse; setelah 4g: 168 LULUS, Lighthouse 100×4). Google Sheet: https://docs.google.com/spreadsheets/d/1qxPBWLH1S1FlQwEAafdpchI_xhDAO4cIblTQ8sBEjno/edit (tab Ringkasan berisi rumus COUNTIF ke tab Hasil Uji).
 - Bug yang ditemukan & diperbaiki: konfeti formulir memakai Web Worker `blob:` yang diblokir CSP produksi (konfeti tidak pernah tampil) → `confetti.create(..., { useWorker: false })`; link navbar (18 px) dan tombol Case study (20 px) di bawah target sentuh 24 px → diberi padding.
 - Catatan: screenshot halaman penuh WebKit tidak selalu mulai dari atas (keanehan WebKit); cek tata letak J01–J04 memakai DOM, bukan screenshot.
 - Manual untuk pemilik: M01 buka di iPhone asli, M02 kirim formulir dari HP sampai WhatsApp terbuka, M03 pratinjau link di WhatsApp/LinkedIn.
@@ -98,6 +97,12 @@ Belum:
 - CV: `npm run cv` (scripts/build-cv.mjs) merender `public/resume.pdf` A4 2 halaman (~393 KB) dari `personalData.ts` + `cvData.ts` (sertifikasi & bahasa). Foto dari `scripts/cv-photo.png`.
 - CLS produksi 0,142 (font swap di .hero-lead) → @font-face "Jakarta Fallback" dengan size-adjust + preload woff2 utama (plugin `preload-fonts` di vite.config.ts).
 - M04 kini menjalankan Lighthouse 12 (devDependency): ambang Performance ≥ 90, kategori lain ≥ 95.
+
+## 4h. Fase 6 — Rilis ✅ selesai (4 Des 2026, v2.0.0)
+- Pemilik sudah mengecek M01–M03 di perangkat asli (iPhone, kirim formulir ke WhatsApp, pratinjau link): semua lancar.
+- README: badge CI/Release/Lighthouse/WCAG/TypeScript, bagian "Quality & Testing", info font & netlify.toml dikoreksi, prasyarat Node 22.18+.
+- Dependency: update minor/patch, Lighthouse 12 → 13 (menghapus kerentanan moderat di tool dev). `npm audit` = 0. Vite 8, TypeScript 7, plugin-react 6 sengaja belum dinaikkan (major, tidak ada kebutuhan).
+- `package.json` 2.0.0, tag `v2.0.0` + GitHub Release.
 
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
