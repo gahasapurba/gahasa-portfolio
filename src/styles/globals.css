@@ -191,6 +191,8 @@ button {
 }
 
 .nav-links a {
+  display: inline-block;
+  padding: 8px 0;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
@@ -593,6 +595,7 @@ button {
   list-style: none;
   color: var(--gold);
   font: 700 14px/1.4 var(--font-sans);
+  padding: 4px 0;
   border-radius: 6px;
 }
 
