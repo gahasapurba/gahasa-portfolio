@@ -77,6 +77,8 @@ Selesai:
 - Font di-host sendiri (`@fontsource-variable/plus-jakarta-sans`, `@fontsource/jetbrains-mono` latin 400/500); CSP tidak lagi mengizinkan Google Fonts; tanpa request pihak ketiga.
 - `e2e/perf.mjs`: ukur LCP/CLS/transfer di ponsel (CPU 4x, 4G lambat). 4 Des: lokal LCP ~1,06 s, CLS 0,034, 169 KB (sebelumnya prod ~2,05 s karena Google Fonts). Lighthouse CLI belum dijalankan (`npx -y lighthouse` ditolak pengaman otomatis; perlu izin pemilik atau pasang sebagai devDependency).
 
+- `vite preview` mengirim CSP yang sama dengan `netlify.toml` (dibaca di `vite.config.ts`), dan `build.assetsInlineLimit: 0`. Alasannya: 79cda63 sempat menyisipkan subset font <4 KB sebagai `data:` yang diblokir CSP di prod, dan uji lokal tidak menangkapnya karena preview belum ber-CSP.
+
 Belum:
 - CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
 - Halaman studi kasus 2–3 proyek unggulan (butuh data dampak dari pemilik).
