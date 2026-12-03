@@ -32,7 +32,7 @@ Live URL: **[https://gahasapurba.com](https://gahasapurba.com)** *(mirror: [gaha
 | **Styling & Theming** | Vanilla CSS design tokens, obsidian & gold dark/light themes that follow the OS until chosen |
 | **Icons & Effects** | [Lucide React](https://lucide.dev/), [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) |
 | **Typography** | Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
-| **Quality** | Vitest (data & content rules), ESLint, Playwright UI smoke tests & axe WCAG 2.1 AA audit (4 matrices), GitHub Actions CI |
+| **Quality** | Vitest (data & content rules), ESLint, Playwright UI smoke tests, a 49-scenario master checklist (Chromium web + WebKit mobile), axe WCAG 2.1 AA audit, LCP/CLS check, GitHub Actions CI |
 | **Deployment & Hosting** | [Netlify](https://www.netlify.com/) with Custom Domain & Automated Edge Routing |
 
 ---
@@ -45,8 +45,11 @@ gahasa-portfolio/
 ├── e2e/
 │   ├── smoke.mjs                 # Playwright checks: web/mobile × light/dark
 │   ├── axe.mjs                   # WCAG 2.1 AA audit (axe-core), 4 matrices
+│   ├── master-checklist.mjs      # 49 scenarios × 4 matrices, JSON/CSV report
+│   ├── perf.mjs                  # LCP/CLS/transfer on a throttled phone
 │   └── dom-snapshot.mjs          # DOM snapshots to prove refactors keep the UI identical
-├── public/                       # Avatar, project screenshots, resume.pdf
+├── public/                       # WebP images, og-image, favicon, robots/sitemap, 404 page, resume.pdf
+├── scripts/                      # optimize-images.mjs (WebP), og-image.mjs
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.tsx, HeroSection.tsx, ExperienceSection.tsx,
@@ -101,11 +104,13 @@ gahasa-portfolio/
 
 5. **UI smoke tests (optional):**
    ```bash
-   npx playwright install chromium
+   npx playwright install chromium webkit
    npx vite preview --port 4173 &
    node e2e/smoke.mjs
    node e2e/axe.mjs
+   node e2e/master-checklist.mjs http://localhost:4173   # default target: https://gahasapurba.com
    ```
+   `vite preview` sends the same Content Security Policy as `netlify.toml`, so CSP violations show up locally.
    The production-ready artifacts will be generated in the `dist/` directory.
 
 ---

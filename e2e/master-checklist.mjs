@@ -59,12 +59,13 @@ add('A04', 'Halaman & SEO', 'Aset SEO tersedia', 'og-image.png, favicon.png, app
   }
   return expectTrue(!bad.length, bad.join(', '));
 });
-add('A05', 'Halaman & SEO', 'Buka URL yang tidak ada', 'HTTP 404 dengan halaman "This page doesn\'t exist" dan link kembali', async ({ context }) => {
+add('A05', 'Halaman & SEO', 'Buka URL yang tidak ada', 'HTTP 404 dengan halaman "This page doesn\'t exist" dan link kembali', async ({ browser }) => {
   if (!IS_PROD) return NA('vite preview tidak meniru 404 Netlify; diuji di produksi');
-  const p = await context.newPage();
+  // Context terpisah: 404 yang disengaja tidak boleh masuk ke cek A02.
+  const ctx = await browser.newContext(); const p = await ctx.newPage();
   const r = await p.goto(`${BASE}/halaman-uji-tidak-ada`);
   const ok = r.status() === 404 && (await p.getByRole('heading', { name: /doesn't exist/ }).isVisible()) && (await p.getByRole('link', { name: /Back to/ }).getAttribute('href')) === '/';
-  await p.close();
+  await ctx.close();
   return expectTrue(ok, `status ${r.status()}`);
 });
 add('A06', 'Halaman & SEO', 'Header keamanan', 'CSP self-only, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy', async ({ nav }) => {

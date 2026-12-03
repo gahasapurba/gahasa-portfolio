@@ -85,6 +85,13 @@ Selesai:
 Belum:
 - CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
 
+## 4f. Fase 5 — Uji master checklist ✅ selesai (4 Des 2026)
+- Runner: `e2e/master-checklist.mjs` (49 skenario × 4 matriks; Web = Chromium 1366×900, Mobile = WebKit 440×956 seperti iPhone 17 Pro Max). Matriks berjalan paralel (~3 menit); L01 performa dijalankan sesudahnya. Hasil: `e2e/out/master-checklist.{json,csv}` + screenshot `mc-*.png`. Situs statis, runner tidak menulis data apa pun.
+- Hasil produksi (c0a1648): 167 LULUS, 0 GAGAL, 13 N/A, 12 Manual (M01–M03), 4 Tertunda (M04 Lighthouse). Google Sheet: https://docs.google.com/spreadsheets/d/1qxPBWLH1S1FlQwEAafdpchI_xhDAO4cIblTQ8sBEjno/edit (tab Ringkasan berisi rumus COUNTIF ke tab Hasil Uji).
+- Bug yang ditemukan & diperbaiki: konfeti formulir memakai Web Worker `blob:` yang diblokir CSP produksi (konfeti tidak pernah tampil) → `confetti.create(..., { useWorker: false })`; link navbar (18 px) dan tombol Case study (20 px) di bawah target sentuh 24 px → diberi padding.
+- Catatan: screenshot halaman penuh WebKit tidak selalu mulai dari atas (keanehan WebKit); cek tata letak J01–J04 memakai DOM, bukan screenshot.
+- Manual untuk pemilik: M01 buka di iPhone asli, M02 kirim formulir dari HP sampai WhatsApp terbuka, M03 pratinjau link di WhatsApp/LinkedIn.
+
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).
