@@ -63,6 +63,11 @@ Konsep dipilih pemilik: **D Gabungan (A + C)** — mockup di `docs/design/fase3/
 - Bug ditemukan saat audit visual & diperbaiki: gambar proyek melar setinggi kartu; `.section`/`.hero` menimpa gutter `.container` (konten menempel tepi layar ponsel); 6 proyek lama berlabel "Live demo" padahal link ke repo GitHub (data `demo` → `null`, ditambah uji).
 - Judul tab & meta diperbarui (sebelumnya "Senior Software Engineer & Creative Technologist").
 
+## 4d2. Pembaruan konten proyek (4 Des 2026)
+- Kartu CNT IT APD, Bapekkris, Gahasa Finance, dan QuickDrop ditulis ulang sesuai hasil overhaul masing-masing (Supabase Auth + RLS, backup terenkripsi, CSP, master checklist 4 matriks). QuickDrop sekarang `featured`.
+- Gambar: `cntitapd.jpg` (screenshot prod, nama rekan dipotong), `quickdrop.jpg` (mockup data contoh). Gahasa Finance sengaja tanpa screenshot (data keuangan pemilik). Demo QuickDrop/Finance tetap tidak ditautkan.
+- Bullet & tag peran CNT diperbarui; skill ditambah TypeScript, TanStack Query, Supabase, keamanan aplikasi, pengujian otomatis, aksesibilitas, GitHub Actions.
+
 ## 4e. Fase 4 — Fitur & SEO (berikutnya)
 og:image + canonical + sitemap/robots + JSON-LD Person; gambar WebP + ukuran responsif; CV ringan (menunggu CV baru pemilik); halaman studi kasus untuk 2–3 proyek unggulan; Lighthouse ≥ 95.
 

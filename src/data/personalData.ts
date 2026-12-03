@@ -91,12 +91,12 @@ export const PERSONAL_DATA: PersonalData = {
       badge: "Corporate Leadership Lead",
       description: "Leading creative technology, digital event architecture, and corporate branding kit for Group IT Application Delivery (IT APD).",
       bullets: [
-        "Built the CNT IT APD official web portal: organization profiles, events and registrations, AKHLAK kudos, and a brand asset kit.",
+        "Built and maintain the CNT IT APD official portal: events with QR check-in and e-certificates, committee registrations, AKHLAK kudos, aspirations, and role-based admin access.",
         "Built an event attendance and lucky-draw web platform for an internal appreciation dinner, with one-registration-per-device and on-site location checks.",
         "Built an interactive presentation deck and organization portal for the team's leadership.",
         "Spearheaded multimedia workflows and digital communications across internal group officers."
       ],
-      tags: ["React", "Next.js", "Geofencing", "Web Audio API", "Corporate Branding"]
+      tags: ["React", "TypeScript", "Supabase", "Next.js", "Web Audio API", "Corporate Branding"]
     },
     {
       period: "Mar 2021 – Mar 2022",
@@ -146,19 +146,19 @@ export const PERSONAL_DATA: PersonalData = {
     {
       id: "cnt-it-apd-web",
       title: "CNT IT APD Official Web Portal",
-      subtitle: "Official Culture, Community & Organizational Hub — Group IT APD Bank Mandiri",
+      subtitle: "Culture Portal for Group IT Application Delivery, Bank Mandiri",
       category: "Enterprise System",
       featured: true,
-      metrics: "Live Production • Multi-Tenure Organization",
-      image: "/images/projects/cntitapd.png",
-      description: "Official web hub for the Culture Network Team (CNT) of Group IT Application Delivery (APD), PT Bank Mandiri (Persero) Tbk. Built to institutionalize the AKHLAK culture values, manage multi-period organizational leadership, events and registrations, an official brand asset kit, and employee kudos recognition.",
+      metrics: "Live Production • WCAG 2.1 AA",
+      image: "/images/projects/cntitapd.jpg",
+      description: "Official portal of the Culture Network Team (CNT), Group IT Application Delivery, Bank Mandiri: programs and events, committee registrations, multi-period organization charts, a gallery, the brand kit, AKHLAK kudos, and employee aspirations.",
       highlights: [
-        "Multi-Tenure Organization Engine: dynamic leadership transitions, vision/mission, and member profiles across periods.",
-        "AKHLAK Kudos Wall, Aspirations & Open Recruitment: recognition based on the six AKHLAK values and registration forms with quota and deadline checks.",
-        "Role-based admin access with Supabase Auth and Row Level Security, so registrant personal data is readable only by authorized admins.",
-        "Official Brand Kit: built-in asset distribution hub delivering standard APD, Mandiri & Danantara Indonesia vectors."
+        "Supabase Auth with super admin and division admin roles; Row Level Security on every table and validated RPCs for public submissions, so registrant data (employee ID, email, WhatsApp, attachments) is readable only by authorized admins.",
+        "Event tooling: RSVP, calendar reminders, QR check-in, e-certificates, anonymous post-event pulse surveys (eNPS), and a doorprize draw that can exclude selected attendees.",
+        "AKHLAK Kudos with moderation, a server-side rate limit on hashed IPs, a monthly AKHLAK Champion, and shareable kudos cards; an aspirations board with status and replies, including a private channel for personal-data requests under Indonesia's PDP Law.",
+        "Encrypted daily backups through GitHub Actions, a strict Content Security Policy, and an 87-scenario master checklist run in 4 matrices (web/mobile × light/dark)."
       ],
-      tech: ["React 19", "TypeScript", "Supabase (Auth, RLS, Storage)", "TanStack Query", "Tailwind CSS", "Netlify"],
+      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, RPC, Storage)", "Netlify Edge Functions", "Vitest", "Puppeteer + axe-core"],
       links: {
         demo: "https://cntitapd.netlify.app",
         github: "https://github.com/gahasapurba/cntitapd-web",
@@ -172,16 +172,16 @@ export const PERSONAL_DATA: PersonalData = {
       subtitle: "Christian Fellowship Portal for Bank Mandiri Employees",
       category: "Enterprise System",
       featured: true,
-      metrics: "Live Production • Role-Based Admin",
+      metrics: "Live Production • Installable PWA",
       image: "/images/projects/bapekkris.jpg",
-      description: "Official website of Bapekkris (Badan Pembinaan Kerohanian Kristen) Bank Mandiri: services and events, registration forms, daily devotionals, a Bible reader, a hymn catalogue, prayer requests, a gallery, and a live worship-projection console.",
+      description: "Official website of Bapekkris (Badan Pembinaan Kerohanian Kristen) Bank Mandiri: services and events, registrations, daily devotionals, a Bible reader, a catalogue of 1,000+ hymns, a prayer wall, a gallery, and a live worship-projection console.",
       highlights: [
-        "Registration forms with quota, unique-field, and WIB deadline checks enforced atomically in the database, plus status tracking for applicants.",
-        "Role-based admin portal (super admin and division admin) on Supabase Auth with Row Level Security; registrant data is visible only to authorized admins.",
-        "Multimedia Live console that drives the projector screen with songs and Bible verses during services.",
-        "Encrypted daily database and storage backups through GitHub Actions."
+        "Registration forms with quota, unique-field, and WIB deadline checks enforced atomically in the database; QR check-in at the venue, and status tracking that returns only the status, never the submitted personal data.",
+        "Multimedia Live console that drives projector screens on other devices through Supabase Realtime Broadcast, without database writes.",
+        "Installable PWA with offline devotionals, Bible, and lyrics; global search (Ctrl/⌘+K); per-page SEO with JSON-LD and a dynamic sitemap; cookie-free page-view analytics.",
+        "Role-based admin portal on Supabase Auth and Row Level Security, encrypted daily backups with automatic storage reconciliation, and a 187-case master checklist passed in 4 matrices."
       ],
-      tech: ["React 19", "TypeScript", "Supabase (Auth, RLS, Storage)", "TanStack Query", "Tailwind CSS", "Netlify"],
+      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, Realtime, Storage)", "PWA (Workbox)", "Netlify Edge Functions", "Vitest", "Playwright"],
       links: {
         demo: "https://bapekkris-mandiri.netlify.app",
         github: "https://github.com/gahasapurba/bapekkris-web",
@@ -257,24 +257,48 @@ export const PERSONAL_DATA: PersonalData = {
     },
     {
       id: "gahasa-finance",
-      title: "Gahasa Personal Wealth & Financial OS",
-      subtitle: "Personal Budgeting, Spending & Asset Dashboard",
+      title: "Gahasa Finance — Personal Finance Dashboard",
+      subtitle: "Budgeting, Spending & Asset Tracker as an Installable Web App",
       category: "Personal Software",
       featured: true,
-      metrics: "Cloud Sync • Privacy PIN",
+      metrics: "v2.0 • Owner-Only Access",
       image: null,
-      description: "Personal financial management dashboard with rule-based budget allocation, a daily spending tracker, and a liquid and non-liquid asset portfolio, synced to a Supabase cloud database.",
+      description: "Personal finance web app for daily spending, monthly budgets with automatic savings allocation, and asset tracking, built for long-term daily use on phone and laptop.",
       highlights: [
-        "Automatic savings and spending allocation by budget rules, with net-worth target tracking.",
-        "Spending tracker with multi-filter search, multi-column sorting, and batch import from chat summaries.",
-        "Two security layers: a session password lock and a privacy PIN for sensitive actions, with email OTP reset."
+        "AI Chat parser that turns free-form notes (e.g. 'coffee 28k at 09:15') into several transactions, reviewed before saving.",
+        "Configurable allocation rules, budget alerts, recurring expenses generated by a database function, and Excel/CSV export written in-house with formula-injection protection.",
+        "Row Level Security limited to the owner account, a privacy PIN that hides amounts, a strict Content Security Policy, a PWA that never caches financial data, and encrypted daily backups.",
+        "Tested with Vitest, RLS tests on PGlite, Puppeteer flows against a mock Supabase with synthetic data, axe-core, and a 101-case master checklist in 4 matrices."
       ],
-      tech: ["React", "Vite", "Supabase", "Oxlint"],
+      tech: ["React 19", "TypeScript", "React Router", "TanStack Query", "Recharts", "Supabase (Auth, RLS, RPC)", "PWA", "Vitest"],
       links: {
         demo: null,
         github: "https://github.com/gahasapurba/gahasa-financial-dashboard",
         internal: false,
-        badge: "Active Financial Engine"
+        badge: "Personal App \u00b7 v2.0"
+      }
+    },
+    {
+      id: "quick-drop",
+      title: "QuickDrop — Cross-Device Clipboard",
+      subtitle: "Realtime Text, Image & File Transfer Across Networks",
+      category: "Tool & Utility",
+      featured: true,
+      metrics: "v2.0 • Owner-Only Access",
+      image: "/images/projects/quickdrop.jpg",
+      description: "Personal web app for sending text, images, and files between phone and laptop instantly, even on different networks, built as a replacement for AirDrop where office device policies block it.",
+      highlights: [
+        "Realtime delivery with Supabase Realtime and catch-up after going offline; paste or drag-and-drop anything, and copy images straight to the clipboard.",
+        "Resumable large uploads (TUS, 6 MB chunks) that continue after a page reload, plus pinning, server-side search, and automatic expiry that runs only after the nightly backup succeeds.",
+        "Supabase Auth with owner-only Row Level Security, a private storage bucket served through 1-hour signed URLs, and a strict Content Security Policy.",
+        "Encrypted daily backups of database and storage, and a 69-case master checklist automated with Playwright and axe-core in 4 matrices."
+      ],
+      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, Realtime, Storage)", "Vitest", "Playwright"],
+      links: {
+        demo: null,
+        github: "https://github.com/gahasapurba/quick-drop-tools",
+        internal: false,
+        badge: "Personal App \u00b7 v2.0"
       }
     },
     {
@@ -431,28 +455,6 @@ export const PERSONAL_DATA: PersonalData = {
         badge: "Internal Executive Tool"
       }
     },
-    {
-      id: "quick-drop",
-      title: "QuickDrop — Cross-Device Cloud Clipboard",
-      subtitle: "Realtime Clipboard & File Sync Across Networks",
-      category: "Tool & Utility",
-      featured: false,
-      metrics: "Realtime Sync • Cross-Network",
-      image: null,
-      description: "Lightweight cross-device utility for sharing text, images, and files between phone and laptop, even when they are on different networks.",
-      highlights: [
-        "Realtime delivery through Supabase Realtime: items appear on the other device without a refresh.",
-        "One-click copy for text and copy-image-to-clipboard, plus multi-file upload with progress and thumbnails.",
-        "Storage usage meter with warnings, and a 5-second undo on delete."
-      ],
-      tech: ["Vanilla JS", "Supabase Realtime", "Supabase Storage", "Netlify"],
-      links: {
-        demo: null,
-        github: "https://github.com/gahasapurba/quick-drop-tools",
-        internal: false,
-        badge: "Productivity Utility"
-      }
-    }
   ],
 
   skills: {
@@ -462,10 +464,13 @@ export const PERSONAL_DATA: PersonalData = {
       "Node.js / Express",
       "Microservices Architecture",
       "RESTful API Contract Design",
-      "SQL & Relational DBs (PostgreSQL, MySQL, Oracle)"
+      "SQL & Relational DBs (PostgreSQL, MySQL, Oracle)",
+      "Supabase (PostgreSQL RLS, RPC, Realtime, Storage)"
     ],
     frontend: [
       "React / Next.js",
+      "TypeScript",
+      "TanStack Query",
       "Vue.js",
       "Modern CSS & Responsive UI",
       "TailwindCSS & Design Tokens",
@@ -475,7 +480,10 @@ export const PERSONAL_DATA: PersonalData = {
       "Wholesale Banking & Financial Tech",
       "System Security & Device Fingerprinting",
       "Geofencing & Location Verification",
-      "CI/CD & Cloud Deployments (Netlify, Docker, Git)"
+      "Application Security (RLS, CSP, Encrypted Backups)",
+      "Automated Testing (Vitest, Playwright, axe-core)",
+      "Accessibility (WCAG 2.1 AA)",
+      "CI/CD & Cloud Deployments (GitHub Actions, Netlify, Docker, Git)"
     ]
   },
 
