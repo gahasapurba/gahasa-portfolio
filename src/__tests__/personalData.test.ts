@@ -69,7 +69,12 @@ describe('aturan isi (keputusan pemilik 28 Nov 2026)', () => {
   });
 
   it('tanpa data pribadi yang tidak ditampilkan', () => {
-    expect(allText).not.toMatch(/[removed]|[removed]@/);
+    // Pengecekan struktural, supaya data pribadi itu sendiri tidak perlu ditulis di repo publik.
+    expect(PERSONAL_DATA).not.toHaveProperty('originAddress');
+    expect(PERSONAL_DATA).not.toHaveProperty('backupEmail');
+    const emails = new Set(allText.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []);
+    expect([...emails]).toEqual([PERSONAL_DATA.email]);
+    expect(allText, 'alamat dengan kode pos').not.toMatch(/Sumatera[^"]*\b\d{5}\b/);
   });
 
   it('nama resmi Culture Network Team', () => {
