@@ -104,6 +104,13 @@ Selesai:
 - Dependency: update minor/patch, Lighthouse 12 → 13 (menghapus kerentanan moderat di tool dev). `npm audit` = 0. Vite 8, TypeScript 7, plugin-react 6 sengaja belum dinaikkan (major, tidak ada kebutuhan).
 - `package.json` 2.0.0, tag `v2.0.0` + GitHub Release.
 
+## 4i. Audit keamanan & pembersihan riwayat (4 Des 2026)
+- Riwayat Git ditulis ulang 2× (git filter-repo) dan di-force-push: (1) alamat rumah + email cadangan di `personalData.js` lama dan pola terlarang di unit test diganti `[removed]`; (2) `resume.pdf` lama (7,4 MB) dihapus dari riwayat karena memuat alamat rumah. Isi versi terakhir identik (tree hash sama). Tag v2.0.0 ikut ditulis ulang.
+- Uji data pribadi kini struktural (tanpa menulis datanya): tidak ada `originAddress`/`backupEmail`, satu-satunya email = email publik, tidak ada alamat berkode pos.
+- Backup bundle sebelum tiap penulisan ulang + daftar SHA lama + draf permintaan purge GitHub Support ada di folder privat `AI Project/others/gahasa-portfolio-backup/` (di luar repo). **Sampai GitHub Support memproses purge, commit/blob lama masih bisa diambil lewat SHA.**
+- Deploy Netlify lama masih menyajikan `resume.pdf` lama lewat permalink deploy; perlu dihapus pemilik di dasbor Netlify (bundle JS lama terbukti tidak memuat alamat: commit d4b78e2 & c30f2f5 dibuild ulang, 0 temuan).
+- `main` dilindungi (tanpa force-push/hapus), Dependabot alert + security updates aktif, secret scanning + push protection aktif. 0 secret di seluruh riwayat, token Actions read-only, tanpa webhook/deploy key/secret, kolaborator hanya pemilik. Header keamanan lengkap di gahasapurba.com dan mirror Netlify; `/.env` & `/.git` → 404.
+
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).
