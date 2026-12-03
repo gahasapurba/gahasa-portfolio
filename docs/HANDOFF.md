@@ -74,9 +74,12 @@ Selesai:
 - Gambar WebP (lebar maks 960): total gambar turun dari ~6,3 MB ke ~290 KB. Favicon 48 px dan apple-touch-icon 180 px. Skrip: `scripts/optimize-images.mjs` (konversi via Chromium Playwright), `scripts/og-image.mjs` (buat ulang og-image bila judul berubah).
 - Fallback SPA `/* → /index.html 200` dihapus (situs satu halaman) diganti `public/404.html` dengan status 404 asli.
 
+- Font di-host sendiri (`@fontsource-variable/plus-jakarta-sans`, `@fontsource/jetbrains-mono` latin 400/500); CSP tidak lagi mengizinkan Google Fonts; tanpa request pihak ketiga.
+- `e2e/perf.mjs`: ukur LCP/CLS/transfer di ponsel (CPU 4x, 4G lambat). 4 Des: lokal LCP ~1,06 s, CLS 0,034, 169 KB (sebelumnya prod ~2,05 s karena Google Fonts). Lighthouse CLI belum dijalankan (`npx -y lighthouse` ditolak pengaman otomatis; perlu izin pemilik atau pasang sebagai devDependency).
+
 Belum:
 - CV ringan (menunggu CV baru pemilik; `resume.pdf` lama 7,4 MB).
-- Halaman studi kasus 2–3 proyek unggulan; font self-host; Lighthouse ≥ 95.
+- Halaman studi kasus 2–3 proyek unggulan (butuh data dampak dari pemilik).
 - Badge "MIT License" di README menautkan file LICENSE yang tidak ada (tanya pemilik).
 
 ## 5. Catatan teknis

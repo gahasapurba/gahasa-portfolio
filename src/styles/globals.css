@@ -15,7 +15,7 @@
   --nav-bg: rgba(247, 245, 240, 0.92);
   --shadow: 0 1px 2px rgba(22, 19, 13, 0.04);
 
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 14px;
   --container: 920px;
