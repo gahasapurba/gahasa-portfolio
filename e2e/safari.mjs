@@ -79,7 +79,7 @@ try {
         check(`${p.name}: ${theme} theme`, st.theme === theme && (theme === 'dark' ? st.lum < 0.35 : st.lum > 0.6), JSON.stringify({ theme: st.theme, lum: st.lum }));
         check(`${p.name}: renders, no error screen, no horizontal overflow`, st.text > 40 && !st.error && st.overflow <= 1, JSON.stringify(st));
         if (p.check) { const r = await exec(p.check); check(`${p.name}: ${p.checkName}`, r === true, JSON.stringify(r)); }
-        const q = await exec(() => window.__qa);
+        const q = (await exec(() => window.__qa)) || { errors: [], csp: [] }; // page reloaded itself (e.g. new service worker)
         qa = { errors: [...qa.errors, ...q.errors.map((e) => `${p.name}: ${e}`)], csp: [...qa.csp, ...q.csp.map((e) => `${p.name}: ${e}`)] };
       }
       check(`${tag}: no JS errors or CSP violations`, qa.errors.length === 0 && qa.csp.length === 0, JSON.stringify(qa));
