@@ -169,7 +169,7 @@ export const PERSONAL_DATA: PersonalData = {
       badge: "Division Head",
       description: "Leading the Creative Media Division of the Culture Network Team for Group IT Application Delivery (IT APD): event documentation, graphic design, and the team's web platforms.",
       bullets: [
-        "Built and maintain the CNT IT APD official portal: events with QR check-in and e-certificates, committee registrations, AKHLAK kudos, aspirations, and role-based admin access.",
+        "Built and maintain the CNT IT APD official portal: events with QR check-in and e-certificates, committee registrations, kudos built on Bank Mandiri's Akrab, Kompak, Melesat motto, aspirations, a social wellbeing card generator, and role-based admin access.",
         "Built an event attendance and lucky-draw web platform for an internal appreciation dinner, with one-registration-per-device and on-site location checks.",
         "Built an interactive presentation deck and organization portal for the team's leadership.",
         "Documenting every CNT event and producing graphic design for social media, promotions, event decoration, and IT APD activities."
@@ -229,14 +229,15 @@ export const PERSONAL_DATA: PersonalData = {
       featured: true,
       metrics: "Live Production • WCAG 2.1 AA",
       image: "/images/projects/cntitapd.webp",
-      description: "Official portal of the Culture Network Team (CNT), Group IT Application Delivery, Bank Mandiri: programs and events, committee registrations, multi-period organization charts, a gallery, the brand kit, AKHLAK kudos, and employee aspirations.",
+      description: "Official portal of the Culture Network Team (CNT), Group IT Application Delivery, Bank Mandiri: programs and events, registrations, organization charts, a gallery, the brand kit, Akrab, Kompak, Melesat kudos, and employee aspirations.",
       highlights: [
         "Supabase Auth with super admin and division admin roles; Row Level Security on every table and validated RPCs for public submissions, so registrant data (employee ID, email, WhatsApp, attachments) is readable only by authorized admins.",
         "Event tooling: RSVP, calendar reminders, QR check-in, e-certificates, anonymous post-event pulse surveys (eNPS), and a doorprize draw that can exclude selected attendees.",
-        "AKHLAK Kudos with moderation, a server-side rate limit on hashed IPs, a monthly AKHLAK Champion, and shareable kudos cards; an aspirations board with status and replies, including a private channel for personal-data requests under Indonesia's PDP Law.",
-        "Encrypted daily backups through GitHub Actions, a strict Content Security Policy, and an 87-scenario master checklist run in 4 matrices (web/mobile × light/dark)."
+        "Kudos for the Akrab, Kompak, Melesat values with moderation, a server-side rate limit on hashed IPs, a monthly Kudos Champion, and shareable kudos cards; an aspirations board with status and replies, including a private channel for personal-data requests under Indonesia's PDP Law.",
+        "Social Wellbeing Generator that renders Instagram and WhatsApp greeting cards in the browser; installable PWA, per-page SEO, and cookie-free visitor statistics.",
+        "Encrypted daily backups through GitHub Actions, a strict Content Security Policy, a 94-scenario master checklist run in 4 matrices (web/mobile × light/dark), and UI suites automated in Chrome, Safari (WebKit and real Safari), and Android."
       ],
-      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, RPC, Storage)", "Netlify Edge Functions", "Vitest", "Puppeteer + axe-core"],
+      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, RPC, Storage)", "Netlify Edge Functions", "Vitest", "Puppeteer + Playwright", "axe-core"],
       caseStudy: {
         problem: "Committee registrations, event attendance, and recognition for Group IT Application Delivery ran on Excel sheets and Microsoft Forms, so data lived in separate files that admins had to compile and check by hand.",
         approach: [
@@ -247,7 +248,7 @@ export const PERSONAL_DATA: PersonalData = {
         outcome: [
           "Built to serve hundreds of employees a day in place of the Excel and Microsoft Forms workflow.",
           "Registrations, QR check-in, and reports live in one place instead of scattered files.",
-          "Tested against an 87-scenario master checklist in 4 matrices (web/mobile × light/dark)."
+          "Tested against a 94-scenario master checklist in 4 matrices (web/mobile × light/dark), in Chrome and Safari."
         ]
       },
       links: {
@@ -283,7 +284,7 @@ export const PERSONAL_DATA: PersonalData = {
         outcome: [
           "Built to serve hundreds of employees a day in place of the Excel and Microsoft Forms workflow.",
           "Admins manage events and registrants from one role-based portal with encrypted daily backups.",
-          "Tested against a 187-case master checklist in 4 matrices (web/mobile × light/dark)."
+          "Tested against a 187-case master checklist in 4 matrices (web/mobile × light/dark), with browser suites in Chrome and Safari."
         ]
       },
       links: {
@@ -372,7 +373,7 @@ export const PERSONAL_DATA: PersonalData = {
         "AI Chat parser that turns free-form notes (e.g. 'coffee 28k at 09:15') into several transactions, reviewed before saving.",
         "Configurable allocation rules, budget alerts, recurring expenses generated by a database function, and Excel/CSV export written in-house with formula-injection protection.",
         "Row Level Security limited to the owner account, a privacy PIN that hides amounts, a strict Content Security Policy, a PWA that never caches financial data, and encrypted daily backups.",
-        "Tested with Vitest, RLS tests on PGlite, Puppeteer flows against a mock Supabase with synthetic data, axe-core, and a 101-case master checklist in 4 matrices."
+        "Tested with Vitest, RLS tests on PGlite, browser flows against a mock Supabase with synthetic data in Chrome, Safari (WebKit), and Android, axe-core, and a 101-case master checklist in 4 matrices."
       ],
       tech: ["React 19", "TypeScript", "React Router", "TanStack Query", "Recharts", "Supabase (Auth, RLS, RPC)", "PWA", "Vitest"],
       caseStudy: {
@@ -385,7 +386,7 @@ export const PERSONAL_DATA: PersonalData = {
         outcome: [
           "Daily expenses can be logged from one note instead of a form per item.",
           "Budgets, spending, and assets are visible together on phone and laptop.",
-          "Tested against a 101-case master checklist in 4 matrices (web/mobile × light/dark)."
+          "Tested against a 101-case master checklist in 4 matrices (web/mobile × light/dark), in Chrome and Safari."
         ]
       },
       links: {
@@ -408,7 +409,7 @@ export const PERSONAL_DATA: PersonalData = {
         "Realtime delivery with Supabase Realtime and catch-up after going offline; paste or drag-and-drop anything, and copy images straight to the clipboard.",
         "Resumable large uploads (TUS, 6 MB chunks) that continue after a page reload, plus pinning, server-side search, and automatic expiry that runs only after the nightly backup succeeds.",
         "Supabase Auth with owner-only Row Level Security, a private storage bucket served through 1-hour signed URLs, and a strict Content Security Policy.",
-        "Encrypted daily backups of database and storage, and a 69-case master checklist automated with Playwright and axe-core in 4 matrices."
+        "Encrypted daily backups of database and storage, and a 69-case master checklist automated with Playwright and axe-core in 4 matrices, in Chrome, Safari (WebKit and real Safari), and Android."
       ],
       tech: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase (Auth, RLS, Realtime, Storage)", "Vitest", "Playwright"],
       caseStudy: {
@@ -421,7 +422,7 @@ export const PERSONAL_DATA: PersonalData = {
         outcome: [
           "Paste or drop on one device and it appears on the other in real time.",
           "Works across networks and on office devices where AirDrop is blocked.",
-          "Tested against a 69-case master checklist automated with Playwright and axe-core in 4 matrices."
+          "Tested against a 69-case master checklist automated with Playwright and axe-core in 4 matrices, in Chrome and Safari."
         ]
       },
       links: {

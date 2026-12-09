@@ -117,6 +117,8 @@ Aturan pemilik (9 Des): setiap perubahan diuji di Chrome dan Safari, web + ponse
 - `node e2e/safari.mjs` = **Safari asli** lewat safaridriver (sekali: `sudo safaridriver --enable` + Develop → Allow Remote Automation), web 1440 & 390 × terang/gelap, hanya membaca.
 - Hasil 10 Des di produksi: WebKit 168/0, Android 168/0 (Lighthouse ponsel lulus), matriks lama 168/0, Safari asli 44/0. Catatan: Safari macOS tidak berhenti di link saat Tab (hanya Option+Tab), jadi C01 di WebKit desktop memakai Option+Tab.
 
+- **10 Des — sinkron isi dengan kondisi proyek terbaru:** CNT kini memakai motto Bank Mandiri **Akrab, Kompak, Melesat** (AKHLAK dihapus dari portfolio, termasuk "Kudos Champion"), fitur baru CNT (Social Wellbeing Generator, PWA, SEO, statistik pengunjung), checklist CNT 94 skenario, dan keterangan uji Chrome + Safari (WebKit & Safari asli) + Android di kartu CNT/Bapekkris/Finance/QuickDrop. Gambar kartu CNT diambil ulang dari situs (pita 3 warna). `resume.pdf` dibangun ulang (`npm run cv`), tetap 2 halaman: deskripsi CNT sengaja ringkas agar tidak menambah baris.
+
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).
