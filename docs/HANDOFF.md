@@ -111,6 +111,12 @@ Selesai:
 - Deploy Netlify lama masih menyajikan `resume.pdf` lama lewat permalink deploy; perlu dihapus pemilik di dasbor Netlify (bundle JS lama terbukti tidak memuat alamat: commit d4b78e2 & c30f2f5 dibuild ulang, 0 temuan).
 - `main` dilindungi (tanpa force-push/hapus), Dependabot alert + security updates aktif, secret scanning + push protection aktif. 0 secret di seluruh riwayat, token Actions read-only, tanpa webhook/deploy key/secret, kolaborator hanya pemilik. Header keamanan lengkap di gahasapurba.com dan mirror Netlify; `/.env` & `/.git` → 404.
 
+## 4j. Uji Chrome + Safari (10 Des 2026)
+Aturan pemilik (9 Des): setiap perubahan diuji di Chrome dan Safari, web + ponsel, terang + gelap (Android/iOS/Windows/Mac lewat emulasi; tanpa Xcode/Android Studio).
+- `BROWSER=webkit node e2e/master-checklist.mjs` = web Safari (WebKit) + iPhone; `BROWSER=android` (atau `chromium`) = web Chrome + ponsel Android; tanpa `BROWSER` = matriks lama (web Chromium, ponsel iPhone). Hasil `e2e/out/master-checklist-<browser>.json/.csv`.
+- `node e2e/safari.mjs` = **Safari asli** lewat safaridriver (sekali: `sudo safaridriver --enable` + Develop → Allow Remote Automation), web 1440 & 390 × terang/gelap, hanya membaca.
+- Hasil 10 Des di produksi: WebKit 168/0, Android 168/0 (Lighthouse ponsel lulus), matriks lama 168/0, Safari asli 44/0. Catatan: Safari macOS tidak berhenti di link saat Tab (hanya Option+Tab), jadi C01 di WebKit desktop memakai Option+Tab.
+
 ## 5. Catatan teknis
 - Uji: `npx vite preview --port 4173 &` lalu `node e2e/smoke.mjs [URL]` (Playwright sudah devDependency; sekali saja `npx playwright install chromium`).
 - Gambar proyek PNG 0,15–2,6 MB (total 6 MB) → WebP di Fase 4. Bundle JS 301 kB (lucide + confetti).

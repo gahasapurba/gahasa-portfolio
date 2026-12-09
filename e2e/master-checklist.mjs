@@ -14,12 +14,24 @@ const OUT = fileURLToPath(new URL('./out/', import.meta.url));
 mkdirSync(OUT, { recursive: true });
 
 const iphone = { ...devices['iPhone 15 Pro Max'], viewport: { width: 440, height: 956 }, screen: { width: 440, height: 956 } };
+const android = { ...devices['Pixel 7'], viewport: { width: 440, height: 956 }, screen: { width: 440, height: 956 }, deviceScaleFactor: 3 };
+// BROWSER (aturan pemilik 9 Des 2026: setiap perubahan diuji di Chrome dan Safari, web + ponsel, semua tema):
+//   (kosong) = matriks lama: web Chromium, ponsel WebKit iPhone
+//   chromium = web Chrome (Mac/Windows), ponsel Chromium mode Android
+//   webkit   = web Safari (Mac), ponsel WebKit iPhone (iOS Safari)
+//   android  = semua matriks Chromium; ponsel Chrome Android (sama dengan chromium, nama hasil berbeda)
+const BROWSER = (process.env.BROWSER || '').toLowerCase();
+if (BROWSER && !['chromium', 'webkit', 'android'].includes(BROWSER)) throw new Error(`BROWSER=${BROWSER}: pakai chromium, webkit, atau android`);
+const webEngine = BROWSER === 'webkit' ? webkit : chromium;
+const [mobileEngine, phone] = BROWSER === 'chromium' || BROWSER === 'android' ? [chromium, android] : [webkit, iphone];
+const SUFFIX = BROWSER ? `-${BROWSER}` : '';
 const MATRICES = [
-  { key: 'web-light', label: 'Web Light', engine: chromium, theme: 'light', ctx: { viewport: { width: 1366, height: 900 } } },
-  { key: 'web-dark', label: 'Web Dark', engine: chromium, theme: 'dark', ctx: { viewport: { width: 1366, height: 900 } } },
-  { key: 'mobile-light', label: 'Mobile Light', engine: webkit, theme: 'light', ctx: iphone },
-  { key: 'mobile-dark', label: 'Mobile Dark', engine: webkit, theme: 'dark', ctx: iphone },
+  { key: 'web-light', label: 'Web Light', engine: webEngine, theme: 'light', ctx: { viewport: { width: 1366, height: 900 } } },
+  { key: 'web-dark', label: 'Web Dark', engine: webEngine, theme: 'dark', ctx: { viewport: { width: 1366, height: 900 } } },
+  { key: 'mobile-light', label: 'Mobile Light', engine: mobileEngine, theme: 'light', ctx: phone },
+  { key: 'mobile-dark', label: 'Mobile Dark', engine: mobileEngine, theme: 'dark', ctx: phone },
 ];
+console.log(`browser: web ${webEngine.name()}, ponsel ${mobileEngine.name()} (${phone === iphone ? 'iPhone' : 'Android'})`);
 // Tunggu scroll halus selesai (posisi stabil 3 kali berturut-turut).
 async function settle(page) {
   let last = -1, same = 0;
@@ -111,7 +123,9 @@ add('B03', 'Tema', 'Tanpa kilatan tema salah saat dimuat', 'data-theme sudah ter
 add('C01', 'Navigasi', 'Tekan Tab pertama kali lalu Enter', 'Muncul "Skip to content" dan fokus pindah ke konten utama', async ({ page, m }) => {
   if (m.key.startsWith('mobile')) return NA('tidak ada keyboard fisik di ponsel');
   await page.evaluate(() => { scrollTo(0, 0); document.activeElement?.blur(); });
-  await page.keyboard.press('Tab');
+  // Safari (macOS) skips links on Tab unless "Press Tab to highlight each item" is on; Option+Tab is
+  // how Safari users reach links, so the WebKit desktop run uses that.
+  await page.keyboard.press(m.engine === webkit ? 'Alt+Tab' : 'Tab');
   const label = await page.evaluate(() => document.activeElement?.textContent?.trim());
   await page.keyboard.press('Enter');
   await settle(page);
@@ -225,7 +239,8 @@ add('F04', 'Proyek', 'Gambar proyek', 'Semua gambar WebP termuat, lazy-load, pun
   const imgs = page.locator('#projects img');
   const n = await imgs.count();
   for (let i = 0; i < n; i++) await imgs.nth(i).scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
+  // Lazy images on a slow (WebKit) run can need more than a fixed pause: wait until all are decoded.
+  await page.waitForFunction(() => [...document.querySelectorAll('#projects img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
   const bad = await imgs.evaluateAll((list) => list.filter((i) => !(i.complete && i.naturalWidth > 0) || !/\.webp$/.test(i.src) || i.loading !== 'lazy' || !i.alt).map((i) => i.src.split('/').pop()));
   return expectTrue(n >= 8 && !bad.length, `bermasalah: ${bad.join(', ')} (total ${n})`, `${n} gambar`);
 });
@@ -352,8 +367,8 @@ add('J04', 'Visual', 'Ukuran target sentuh', 'Tombol & link navigasi minimal 24Ã
 }, { showAll: true });
 add('J05', 'Visual', 'Screenshot satu halaman penuh', 'Tersimpan untuk audit visual manual (e2e/out/mc-<matriks>.png)', async ({ page, m }) => {
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: `${OUT}mc-${m.key}.png`, fullPage: true });
-  return PASS(`mc-${m.key}.png`);
+  await page.screenshot({ path: `${OUT}mc-${m.key}${SUFFIX}.png`, fullPage: true });
+  return PASS(`mc-${m.key}${SUFFIX}.png`);
 }, { showAll: true });
 
 // ---------- K. Aksesibilitas ----------
@@ -503,8 +518,8 @@ const rows = order.map((id) => {
   return { ID: id, Area: c.area, Skenario: c.scenario, 'Hasil yang diharapkan': c.expected, ...per, Catatan: notes };
 });
 const summary = rows.reduce((s, r) => { for (const m of MATRICES) s[r[m.label]] = (s[r[m.label]] ?? 0) + 1; return s; }, {});
-writeFileSync(`${OUT}master-checklist.json`, JSON.stringify({ base: BASE, date: new Date().toISOString(), summary, rows }, null, 2));
+writeFileSync(`${OUT}master-checklist${SUFFIX}.json`, JSON.stringify({ base: BASE, date: new Date().toISOString(), summary, rows }, null, 2));
 const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
-writeFileSync(`${OUT}master-checklist.csv`, [Object.keys(rows[0]).map(esc).join(','), ...rows.map((r) => Object.values(r).map(esc).join(','))].join('\n'));
+writeFileSync(`${OUT}master-checklist${SUFFIX}.csv`, [Object.keys(rows[0]).map(esc).join(','), ...rows.map((r) => Object.values(r).map(esc).join(','))].join('\n'));
 console.log(`\n${rows.length} skenario Ã— 4 matriks: ${JSON.stringify(summary)}`);
 process.exit(summary.GAGAL ? 1 : 0);
